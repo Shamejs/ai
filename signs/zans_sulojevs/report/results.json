@@ -1,0 +1,131 @@
+{
+ "test_acc": 0.9906571654790182,
+ "test_f1": 0.9847487508552188,
+ "train_count": 31379,
+ "val_count": 7830,
+ "test_count": 12630,
+ "class_min": 210,
+ "class_max": 2250,
+ "parameters": 823499,
+ "experiment_epochs": 12,
+ "overfit_epoch": 10,
+ "grid_right": 14,
+ "pairs": [
+  [
+   30,
+   21,
+   11
+  ],
+  [
+   7,
+   41,
+   9
+  ],
+  [
+   7,
+   6,
+   5
+  ],
+  [
+   5,
+   18,
+   26
+  ],
+  [
+   5,
+   3,
+   5
+  ],
+  [
+   4,
+   6,
+   32
+  ]
+ ],
+ "filters": [
+  [
+   16,
+   "vertikālas malas (gaišāks pa kreisi)"
+  ],
+  [
+   14,
+   "vertikālas malas (gaišāks pa labi)"
+  ],
+  [
+   27,
+   "vertikālas malas (gaišāks pa labi)"
+  ],
+  [
+   22,
+   "horizontālas malas (gaišāks apakšā)"
+  ],
+  [
+   17,
+   "horizontālas malas (gaišāks augšā)"
+  ],
+  [
+   11,
+   "vertikālas malas (gaišāks pa labi)"
+  ],
+  [
+   20,
+   "horizontālas malas (gaišāks augšā)"
+  ],
+  [
+   2,
+   "vertikālas malas (gaišāks pa kreisi)"
+  ]
+ ],
+ "errors": [
+  {
+   "index": 2494,
+   "path": "Test/02494.png",
+   "true": 2,
+   "pred": 1,
+   "confidence": 1.0,
+   "true_prob": 2.655027309117486e-09,
+   "facts": [
+    "attēls ir 42×48 px",
+    "izplūdis",
+    "abas zīmes ir vienā grupā (ātruma ierobežojumi: apaļa zīme ar sarkanu malu, atšķiras tikai cipari)"
+   ]
+  },
+  {
+   "index": 7330,
+   "path": "Test/07330.png",
+   "true": 7,
+   "pred": 8,
+   "confidence": 0.9999997615814209,
+   "true_prob": 1.828624931476952e-07,
+   "facts": [
+    "attēls ir 39×40 px",
+    "abas zīmes ir vienā grupā (ātruma ierobežojumi: apaļa zīme ar sarkanu malu, atšķiras tikai cipari)"
+   ]
+  },
+  {
+   "index": 6960,
+   "path": "Test/06960.png",
+   "true": 17,
+   "pred": 12,
+   "confidence": 0.9999737739562988,
+   "true_prob": 4.481968517211499e-06,
+   "facts": [
+    "attēls ir 27×31 px"
+   ]
+  }
+ ],
+ "worst_f1": [
+  [
+   21,
+   0.8
+  ],
+  [
+   41,
+   0.9380530973451328
+  ],
+  [
+   6,
+   0.9619377162629758
+  ]
+ ]
+}

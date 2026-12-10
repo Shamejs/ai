@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" role="img" aria-label="Ābolu vidējais skaits pa kartēm">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="75" y="23" font-size="16" font-family="sans-serif" font-weight="bold">Vidējais ābolu skaits (20 spēles katrā kartē)</text>
+<line x1="75" y1="42.0" x2="865" y2="42.0" stroke="#e2e8f0"/>
+<text x="65" y="46.0" text-anchor="end" font-size="11">20.2</text>
+<line x1="75" y1="109.5" x2="865" y2="109.5" stroke="#e2e8f0"/>
+<text x="65" y="113.5" text-anchor="end" font-size="11">15.2</text>
+<line x1="75" y1="177.0" x2="865" y2="177.0" stroke="#e2e8f0"/>
+<text x="65" y="181.0" text-anchor="end" font-size="11">10.1</text>
+<line x1="75" y1="244.5" x2="865" y2="244.5" stroke="#e2e8f0"/>
+<text x="65" y="248.5" text-anchor="end" font-size="11">5.1</text>
+<line x1="75" y1="312.0" x2="865" y2="312.0" stroke="#e2e8f0"/>
+<text x="65" y="316.0" text-anchor="end" font-size="11">0.0</text>
+<text x="173.8" y="334" text-anchor="middle" font-size="12">karte_1</text>
+<rect x="104.5" y="310.0" width="42.0" height="2.0" fill="#64748b"/>
+<rect x="152.8" y="77.2" width="42.0" height="234.8" fill="#f59e0b"/>
+<rect x="201.1" y="107.2" width="42.0" height="204.8" fill="#10b981"/>
+<text x="371.2" y="334" text-anchor="middle" font-size="12">karte_2</text>
+<rect x="301.9" y="309.3" width="42.0" height="2.7" fill="#64748b"/>
+<rect x="350.2" y="223.3" width="42.0" height="88.7" fill="#f59e0b"/>
+<rect x="398.6" y="203.3" width="42.0" height="108.7" fill="#10b981"/>
+<text x="568.8" y="334" text-anchor="middle" font-size="12">karte_3</text>
+<rect x="499.5" y="310.0" width="42.0" height="2.0" fill="#64748b"/>
+<rect x="547.8" y="277.3" width="42.0" height="34.7" fill="#f59e0b"/>
+<rect x="596.0" y="184.6" width="42.0" height="127.4" fill="#10b981"/>
+<text x="766.2" y="334" text-anchor="middle" font-size="12">karte_4</text>
+<rect x="697.0" y="312.0" width="42.0" height="0.0" fill="#64748b"/>
+<rect x="745.2" y="291.3" width="42.0" height="20.7" fill="#f59e0b"/>
+<rect x="793.5" y="285.3" width="42.0" height="26.7" fill="#10b981"/>
+<rect x="75" y="352" width="13" height="13" fill="#64748b"/>
+<text x="94" y="363" font-size="12">Nejaušais</text>
+<rect x="265" y="352" width="13" height="13" fill="#f59e0b"/>
+<text x="284" y="363" font-size="12">Bāzes Q</text>
+<rect x="455" y="352" width="13" height="13" fill="#10b981"/>
+<text x="474" y="363" font-size="12">Labākais Q</text>
+</svg>

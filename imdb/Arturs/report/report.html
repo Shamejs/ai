@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMDB sentimenta klasifikatora atskaite</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1150px;margin:2rem auto;padding:0 1rem;color:#172033}
+h1,h2{line-height:1.2}section{margin:2.4rem 0}img{max-width:100%;height:auto;border:1px solid #cbd5e1}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #cbd5e1;padding:.45rem;text-align:left;vertical-align:top}
+code{background:#f1f5f9;padding:.1rem .25rem}.metric{display:inline-block;margin-right:1rem;padding:.5rem 1rem;background:#f1f5f9}
+</style></head><body>
+<h1>IMDB filmu atsauksmju sentimenta klasifikators</h1>
+<p>Dati: 25 000 treniņa un 25 000 oficiālās testa atsauksmes. Etiķete 1 ir pozitīva,
+0 — negatīva. Visi modeļi testēti ar slieksni 0.5 un nejaušo sēklu 42.</p>
+<p><span class="metric">Bāzes testa accuracy: 0.8808</span>
+<span class="metric">Labākā modeļa testa accuracy: 0.8998</span>
+<span class="metric">Labākā modeļa testa F1: 0.8998</span></p>
+<section><h2>1. Teksta apstrāde</h2>
+<p>Izpētīti pieci reproducējami treniņa ieraksti, neizdrukājot atsauksmju saturu.
+Apstrāde noņem HTML tagus, atkodē HTML entītijas, sakārto atstarpes un pārveido tekstu
+mazajos burtos. Tekstu uz skaitļu vektoriem pārveido TF-IDF.</p></section>
+<section><h2>2. Eksperimenti</h2><img src="experiments.png" alt="Accuracy un F1 eksperimentu salīdzinājums">
+<p>Salīdzinājums ir veikts uz stratificētas validācijas daļas, kas atdalīta no treniņa kopas.
+Stop-vārdu variants neuzlaboja F1; angļu stop-vārdu saraksts izņem arī negācijas (not/no/never pārklājas: True). Izvēlētais Logistic Regression modelis: <strong>Bigrams, 50k</strong>;
+tas izraudzīts pēc validācijas F1.</p>
+<table><thead><tr><th>Eksperiments</th><th>Validation accuracy</th><th>Validation F1</th></tr></thead><tbody><tr><td>Baseline: unigram, 5k</td><td>0.8920</td><td>0.8929</td></tr><tr><td>Bigrams, 20k</td><td>0.9016</td><td>0.9022</td></tr><tr><td>Bigrams, 50k</td><td>0.9048</td><td>0.9054</td></tr><tr><td>Bigrams + English stopwords</td><td>0.8956</td><td>0.8969</td></tr><tr><td>Multinomial Naive Bayes</td><td>0.8720</td><td>0.8725</td></tr></tbody></table>
+<p>Galīgais novērtējums veikts uz atsevišķās oficiālās testa kopas:
+baseline accuracy=0.8808, F1=0.8806;
+izvēlētais modelis accuracy=0.8998, F1=0.8998,
+precision=0.8996, recall=0.9000.</p></section>
+<section><h2>3. Svarīgākie vārdi un frāzes</h2><img src="feature_importance.png" alt="Pozitīvo un negatīvo pazīmju svari">
+<p>Logistiskās regresijas pozitīvs koeficients palielina pozitīvas klases prognozi,
+negatīvs koeficients to samazina. Svari rāda asociācijas apmācības tekstos, nevis cēloņsakarību.</p></section>
+<section><h2>4. Kļūdu matrica</h2><img src="confusion_matrix.png" alt="Testa kopas kļūdu matrica">
+<p>Rindas ir patiesās etiķetes, kolonnas — prognozes; diagonāle ir pareizi klasificētie piemēri.</p></section>
+<section><h2>5. Pārliecība un sliekšņi</h2><img src="confidence.png" alt="Pareizo un kļūdaino prognožu pārliecības histogramma">
+<img src="roc_pr.png" alt="ROC un Precision Recall līknes">
+<p>Varbūtība pie 0.5 nosaka klasi. ROC/PR līknes parāda veiktspēju pie dažādiem sliekšņiem;
+histogramma palīdz pamanīt pārliecinātas kļūdas.</p></section>
+<section><h2>6. Atsauksmes garums</h2><img src="review_length.png" alt="Atsauksmju garuma ietekme">
+<table><thead><tr><th>Garuma grupa</th><th>Skaits</th><th>Accuracy</th><th>Negatīvo īpatsvars</th></tr></thead><tbody><tr><td>Īsas (≤100)</td><td>3246</td><td>0.9076</td><td>0.4627</td></tr><tr><td>Vidējas (101–300)</td><td>16441</td><td>0.9007</td><td>0.5078</td></tr><tr><td>Garas (>300)</td><td>5313</td><td>0.8922</td><td>0.4986</td></tr></tbody></table>
+<p>Garuma grupu atšķirības var atspoguļot gan valodas sarežģītību, gan atšķirīgu klašu sastāvu.</p></section>
+<section><h2>7. Trīs pārliecinātākās kļūdas</h2>
+<table><thead><tr><th>Testa ID</th><th>Patiesā</th><th>Prognoze</th><th>Pārliecība</th><th>Ietekmīgākie vārdi (svars)</th><th>Iespējamais skaidrojums</th></tr></thead><tbody><tr><td>6245</td><td>0</td><td>1</td><td>0.995</td><td>wonderful (+0.383), leonard (-0.285), and (+0.271), powerful (+0.213), no (-0.183)</td><td>Pozitīvi leksiskie signāli dominēja, lai gan kopējā etiķete ir negatīva; iespējama atsevišķu pozitīvu epizožu, citāta vai kontrasta ietekme.</td></tr><tr><td>20621</td><td>1</td><td>0</td><td>0.991</td><td>plot (-0.460), worst (-0.382), just (-0.316), the worst (-0.314), goat (-0.295)</td><td>Negatīvi vārdi dominēja, lai gan etiķete ir pozitīva; iespējamais iemesls ir ironiska/sarkastiska frāze vai jaukta atsauksme.</td></tr><tr><td>12061</td><td>0</td><td>1</td><td>0.989</td><td>today (+0.419), great (+0.416), it (+0.401), brilliant (+0.365), favorite (+0.360)</td><td>Pozitīvi leksiskie signāli dominēja, lai gan kopējā etiķete ir negatīva; iespējama atsevišķu pozitīvu epizožu, citāta vai kontrasta ietekme.</td></tr></tbody></table>
+<p>TF-IDF ar n-grammām ir vārdšķiru modeli: tas redz lokālus vārdus/frāzes, bet pilnībā
+neizprot sarkasmu, ironiju, nolieguma tvērumu vai sižeta kontekstu.</p></section>
+<p>Interaktīva pārbaude: palaid <code>python imdb_sentiment.py --interactive</code>.</p>
+</body></html>

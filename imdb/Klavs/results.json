@@ -1,0 +1,187 @@
+{
+  "seed": 42,
+  "train_count": 25000,
+  "test_count": 25000,
+  "fit_count": 20000,
+  "validation_count": 5000,
+  "experiments": [
+    {
+      "id": "E0",
+      "name": "Neattīrīts teksts",
+      "note": "Vārdi, LogReg",
+      "val_accuracy": 0.8854,
+      "val_f1": 0.886915334517466,
+      "features": 68486,
+      "seconds": 17.6,
+      "classifier": "logreg",
+      "vectorizer": {},
+      "C": 1
+    },
+    {
+      "id": "E1",
+      "name": "Bāzes modelis",
+      "note": "Attīrīts teksts, unigrammas",
+      "val_accuracy": 0.8876,
+      "val_f1": 0.8889328063241106,
+      "features": 68477,
+      "seconds": 22.4,
+      "classifier": "logreg",
+      "vectorizer": {},
+      "C": 1
+    },
+    {
+      "id": "E2",
+      "name": "+ bigrammas",
+      "note": "Vārdi un vārdu pāri",
+      "val_accuracy": 0.8894,
+      "val_f1": 0.8907330567081605,
+      "features": 1292736,
+      "seconds": 92.0,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "C": 1
+    },
+    {
+      "id": "E3",
+      "name": "20 000 pazīmes",
+      "note": "Bigrammas, ierobežots vārdu krājums",
+      "val_accuracy": 0.8958,
+      "val_f1": 0.8965654159221759,
+      "features": 20000,
+      "seconds": 32.9,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 20000
+      },
+      "C": 1
+    },
+    {
+      "id": "E4",
+      "name": "min_df=3",
+      "note": "Atmet ļoti retus vārdus",
+      "val_accuracy": 0.8954,
+      "val_f1": 0.8962095653899583,
+      "features": 221619,
+      "seconds": 28.7,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3
+      },
+      "C": 1
+    },
+    {
+      "id": "E5",
+      "name": "Angļu stop-vārdi",
+      "note": "Pārbauda stop-vārdu ietekmi",
+      "val_accuracy": 0.8824,
+      "val_f1": 0.8843885174990169,
+      "features": 1469114,
+      "seconds": 35.8,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "stop_words": "english"
+      },
+      "C": 1
+    },
+    {
+      "id": "E6",
+      "name": "Naive Bayes",
+      "note": "Salīdzina klasifikatorus",
+      "val_accuracy": 0.8836,
+      "val_f1": 0.8806398687448729,
+      "features": 1292736,
+      "seconds": 39.8,
+      "classifier": "nb",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "C": 1
+    },
+    {
+      "id": "E7",
+      "name": "LinearSVC",
+      "note": "Salīdzina klasifikatorus",
+      "val_accuracy": 0.9056,
+      "val_f1": 0.9063120285827709,
+      "features": 1292736,
+      "seconds": 50.3,
+      "classifier": "svc",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "C": 1
+    },
+    {
+      "id": "E8",
+      "name": "Pielāgota LogReg",
+      "note": "Bigrammas, sublinear TF, min_df=2; C izvēlēts validācijā",
+      "val_accuracy": 0.9094,
+      "val_f1": 0.909922449791211,
+      "features": 365667,
+      "seconds": 46.2,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "sublinear_tf": true,
+        "min_df": 2
+      },
+      "C": 30
+    }
+  ],
+  "c_table": [
+    {
+      "C": 1,
+      "val_accuracy": 0.897
+    },
+    {
+      "C": 3,
+      "val_accuracy": 0.9058
+    },
+    {
+      "C": 10,
+      "val_accuracy": 0.908
+    },
+    {
+      "C": 30,
+      "val_accuracy": 0.9094
+    },
+    {
+      "C": 100,
+      "val_accuracy": 0.9066
+    }
+  ],
+  "best_id": "E8",
+  "best_C": 30,
+  "final": {
+    "accuracy": 0.906,
+    "f1": 0.9058569024917875,
+    "features": 436591,
+    "classifier": "LogisticRegression"
+  }
+}

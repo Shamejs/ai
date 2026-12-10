@@ -1,0 +1,166 @@
+{
+  "baseline_test": {
+    "accuracy": 0.8808,
+    "f1": 0.8806281044704374,
+    "precision": 0.8818998716302953,
+    "recall": 0.87936
+  },
+  "best_test": {
+    "accuracy": 0.8998,
+    "f1": 0.8998200359928015,
+    "precision": 0.899640143942423,
+    "recall": 0.9,
+    "roc_auc": 0.9640168511999999,
+    "average_precision": 0.9623174026527617
+  },
+  "experiments": [
+    {
+      "name": "Baseline: unigram, 5k",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "max_features": 5000,
+        "min_df": 2
+      },
+      "classifier": "logistic",
+      "metrics": {
+        "accuracy": 0.892,
+        "f1": 0.8929421094369548,
+        "precision": 0.8852201257861635,
+        "recall": 0.9008
+      }
+    },
+    {
+      "name": "Bigrams, 20k",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 20000,
+        "min_df": 2
+      },
+      "classifier": "logistic",
+      "metrics": {
+        "accuracy": 0.9016,
+        "f1": 0.9021868787276341,
+        "precision": 0.8968379446640317,
+        "recall": 0.9076
+      }
+    },
+    {
+      "name": "Bigrams, 50k",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 50000,
+        "min_df": 2
+      },
+      "classifier": "logistic",
+      "metrics": {
+        "accuracy": 0.9048,
+        "f1": 0.9053677932405566,
+        "precision": 0.9,
+        "recall": 0.9108
+      }
+    },
+    {
+      "name": "Bigrams + English stopwords",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 20000,
+        "min_df": 2,
+        "stop_words": "english"
+      },
+      "classifier": "logistic",
+      "metrics": {
+        "accuracy": 0.8956,
+        "f1": 0.8969194312796208,
+        "precision": 0.8857254290171607,
+        "recall": 0.9084
+      }
+    },
+    {
+      "name": "Multinomial Naive Bayes",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 20000,
+        "min_df": 2
+      },
+      "classifier": "naive_bayes",
+      "metrics": {
+        "accuracy": 0.872,
+        "f1": 0.8725099601593626,
+        "precision": 0.8690476190476191,
+        "recall": 0.876
+      }
+    }
+  ],
+  "errors": [
+    {
+      "id": 6245,
+      "true": 0,
+      "predicted": 1,
+      "confidence": 0.995206821568732,
+      "evidence": "wonderful (+0.383), leonard (-0.285), and (+0.271), powerful (+0.213), no (-0.183)",
+      "explanation": "Pozitīvi leksiskie signāli dominēja, lai gan kopējā etiķete ir negatīva; iespējama atsevišķu pozitīvu epizožu, citāta vai kontrasta ietekme."
+    },
+    {
+      "id": 20621,
+      "true": 1,
+      "predicted": 0,
+      "confidence": 0.9913048957569401,
+      "evidence": "plot (-0.460), worst (-0.382), just (-0.316), the worst (-0.314), goat (-0.295)",
+      "explanation": "Negatīvi vārdi dominēja, lai gan etiķete ir pozitīva; iespējamais iemesls ir ironiska/sarkastiska frāze vai jaukta atsauksme."
+    },
+    {
+      "id": 12061,
+      "true": 0,
+      "predicted": 1,
+      "confidence": 0.9888936723353531,
+      "evidence": "today (+0.419), great (+0.416), it (+0.401), brilliant (+0.365), favorite (+0.360)",
+      "explanation": "Pozitīvi leksiskie signāli dominēja, lai gan kopējā etiķete ir negatīva; iespējama atsevišķu pozitīvu epizožu, citāta vai kontrasta ietekme."
+    }
+  ],
+  "length_groups": [
+    {
+      "name": "Īsas (≤100)",
+      "count": 3246,
+      "accuracy": 0.9075785582255084,
+      "negative_share": 0.4627233518176217
+    },
+    {
+      "name": "Vidējas (101–300)",
+      "count": 16441,
+      "accuracy": 0.9007359649656347,
+      "negative_share": 0.5078158262879386
+    },
+    {
+      "name": "Garas (>300)",
+      "count": 5313,
+      "accuracy": 0.8921513269339356,
+      "negative_share": 0.49858836815358554
+    }
+  ],
+  "selected_experiment": "Bigrams, 50k",
+  "test_confusion_matrix": [
+    [
+      11245,
+      1255
+    ],
+    [
+      1250,
+      11250
+    ]
+  ]
+}

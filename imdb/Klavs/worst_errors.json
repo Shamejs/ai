@@ -1,0 +1,106 @@
+{
+  "errors": [
+    {
+      "index": 12061,
+      "true_label": 0,
+      "predicted_label": 1,
+      "p_positive": 0.9995132392439854,
+      "confidence": 0.9995132392439854,
+      "evidence": [
+        {
+          "term": "today",
+          "weight": 0.7420224126725868
+        },
+        {
+          "term": "great",
+          "weight": 0.6653285605828481
+        },
+        {
+          "term": "brilliant",
+          "weight": 0.6521609676881674
+        },
+        {
+          "term": "favorite",
+          "weight": 0.5859923934565616
+        },
+        {
+          "term": "is great",
+          "weight": 0.5011331097968218
+        },
+        {
+          "term": "beautiful",
+          "weight": 0.47489613603713804
+        }
+      ],
+      "text": "This movie was pure genius. John Waters is brilliant. It is hilarious and I am not sick of it even after seeing it about 20 times since I bought it a few months ago. The acting is great, although Ricki Lake could have been better. And Johnny Depp is magnificent. He is such a beautiful man and a very talented actor. And seeing most of Johnny's movies, this is probably my favorite. I give it 9.5/10. Rent it today!"
+    },
+    {
+      "index": 6245,
+      "true_label": 0,
+      "predicted_label": 1,
+      "p_positive": 0.9994395594465274,
+      "confidence": 0.9994395594465274,
+      "evidence": [
+        {
+          "term": "wonderful",
+          "weight": 0.5436835923103798
+        },
+        {
+          "term": "powerful",
+          "weight": 0.31506460104601414
+        },
+        {
+          "term": "enjoyable",
+          "weight": 0.2662793484564946
+        },
+        {
+          "term": "love",
+          "weight": 0.2456014435645416
+        },
+        {
+          "term": "leonard",
+          "weight": -0.22575643777010845
+        },
+        {
+          "term": "incredible",
+          "weight": 0.22283073484407798
+        }
+      ],
+      "text": "Mickey Rourke hunts Diane Lane in Elmore Leonard's Killshot It is not like Mickey Rourke ever really disappeared. He has had a steady string of appearances before he burst back on the scene. He was memorable in: Domino, Sin City, Man on Fire, Once Upon a Time in Mexico, and Get Carter. But in his powerful dramatic performance in The Wrestler (2008), we see a full blown presentation of the character only hinted at in Get Carter. Whenever we get to know him, Rourke remains a cool, but sleazy, muscle bound slim ball.<br /><br />This is an Elmore Leonard story, and production. Leonard wrote such notable movies as taunt western thriller 3:10 to Yuma, Be Cool, Jackie Brown, Get Shorty, 52 Pick-Up, and Joe Kidd. This means that we get tough guys, some good, some not so good.<br /><br />It also means we get tight, realistic plots with characters doing what is best for them in each situation, weaving complications into violent conclusions. Killshot is no different. Tough, slim ball killer Rourke stalks unhappily married witness Lane. Think History of Violence meets No Country for Old Men. It is not as intense, bloody or gory as those two, but it is almost as good. If you like those two, including David Croneberg's equally wonderful Eastern Promises, you will like Killshot also.<br /><br />Director John Madden has not done a lot of movies. His last few were enjoyable, if not successful: Proof, Captain Corelli's Mandolin and Shakespeare in Love.<br /><br />Diana Lane hasn't had a powerful movie role since she and Richard Gere gave incredible performances in Unfaithful. Lately she is charming and appealing in romantic stories such as Nights in Rodanthe, Must Love Dogs, and Under the Tuscan Sun. Here she is right on mark, balancing her sexy appeal with reserved tension.<br /><br />This is a small part for Rosario Dawson. Yet Dawson does a good job with it. You see a lot more of Lane, including an underwear scene to rival Sigourney Weaver in Aliens and Nicole Kidman in Eyes Wide Shut.<br /><br />While you are in the crime drama section, also pick up Kiss, Kiss, Bang, Bang, and Gone Baby Gone, and Before the Devil Knows Your Dead. The last has wonderful performances by Phillip Seymour Hoffman, Ethan Hawke, Marisa Tomei and Albert Finney.<br /><br />Killshot flopped at the box office. More is our luck. It is certainly worth a 3-4 dollar rental, if you like this genre. 6/20/2009"
+    },
+    {
+      "index": 20621,
+      "true_label": 1,
+      "predicted_label": 0,
+      "p_positive": 0.0009526668387789706,
+      "confidence": 0.9990473331612211,
+      "evidence": [
+        {
+          "term": "worst",
+          "weight": -0.6545317908733763
+        },
+        {
+          "term": "the worst",
+          "weight": -0.5493237796733631
+        },
+        {
+          "term": "pointless",
+          "weight": -0.4030585380403181
+        },
+        {
+          "term": "unfortunately",
+          "weight": -0.3980398066817406
+        },
+        {
+          "term": "plot",
+          "weight": -0.37041708009628266
+        },
+        {
+          "term": "love this",
+          "weight": 0.31222155990038103
+        }
+      ],
+      "text": "This was Laurel and Hardy's last silent film for Roach Studios. However, since the public had a real thirst for \"talkies\", this same short was re-made by the team just a few years later with only a few small plot changes. LAUGHING GRAVY was essentially the same plot except that Stan and Ollie were trying to hide a cute puppy from their grouchy landlord--not a goat like in ANGORA LOVE. This whole goat angle is the worst part of the film. While you could understand the boys wanting to keep a cute little dog (after all, it is snowy outside), why exactly they bring a goat home is just contrived and pointless. According to the plot, the goat followed them home and so they got tired of shooing it away and kept it. Huh?! This just doesn't make any sense--if it had been a giraffe or a cow, would they have done the same thing?! Apart from being an unconvincing plot, the movie itself is pure Laurel and Hardy, with a familiar plot and familiar roles for the comedians. This film features quite a few laughs, but unfortunately isn't one of their better films to wrap up their silent careers. This aspect of their careers just seems to have ended with a whimper."
+    }
+  ]
+}

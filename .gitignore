@@ -1,3 +1,26 @@
+# Lokāli lejupielādētie dati
+*.parquet
+*.csv
+*.gz
+data/
+
+# Uztrenēti neironu tīklu svari
+*.pt
+*.keras
+
+# Python kešatmiņa un virtuālās vides
 __pycache__/
 *.py[cod]
-*$py.class
+.venv/
+venv/
+env/
+
+# IDE un OS faili
+.vscode/
+.idea/
+.DS_Store
+
+# Personīgais risinājums
+imdb/eduards/
+signs/eduards/
+snake/Test/

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Čūska, kas mācās — atskaite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111214;--panel:#16171a;--line:#26272c;--line-strong:#33343a;
+--text:#e6e6e9;--text-2:#b4b5bc;--muted:#84868f;--faint:#5d5f68;--accent:#8f80f5;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:400 13px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}
+p{margin:6px 0;color:var(--text-2)}a{color:var(--accent)}
+.sub{color:var(--muted);margin-bottom:18px}
+nav,section,.stats{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+nav{padding:12px 16px;margin-bottom:16px}nav ol{margin:6px 0 0;padding-left:20px}
+section{padding:16px;margin-bottom:16px}
+img{max-width:100%;height:auto;border-radius:8px;display:block}
+.stats{display:flex;flex-wrap:wrap;margin-bottom:16px;overflow:hidden}
+.stats div{flex:1 1 150px;padding:9px 12px;border-right:1px solid var(--line)}
+.stats small{display:block;color:var(--faint);font-size:11px}
+.stats b{font:600 15px "JetBrains Mono",ui-monospace,Consolas,monospace}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;text-align:right;white-space:nowrap}
+tr.best td{color:var(--text);background:rgba(143,128,245,.10)}
+.gifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.gifs figure{margin:0}.gifs figcaption{color:var(--muted);font-size:12px;margin-top:6px}
+.concl{border-left:2px solid var(--accent);padding-left:10px;margin-top:10px}
+</style></head><body><main>
+<h1>Čūska, kas mācās (Q-learning)</h1>
+<p class="sub">Žans Sulojevs · atskaiti izveidoja <code>train.py</code> un <code>report.py</code> ·
+seed = 42 · vērtēšana: 20 spēles kartē, seed 42–61</p>
+
+<div class="stats">
+<div><small>Nejaušais aģents</small><b>0,0</b></div>
+<div><small>Bāzes aģents (E1)</small><b>11,4</b></div>
+<div><small>Labākais aģents (E6)</small><b>42,5</b></div>
+<div><small>Sava karte (pārnese)</small><b>27,9</b></div>
+<div><small>Q tabulas stāvokļi</small><b>4626</b></div>
+</div>
+
+<nav><b>Saturs</b><ol><li><a href='#att1'>1. att. Mācīšanās līknes</a></li><li><a href='#att2'>2. att. Pirms un pēc</a></li><li><a href='#att3'>3. att. Aģentu salīdzinājums</a></li><li><a href='#att4'>4. att. Nāves iemesli</a></li><li><a href='#att5'>5. att. Bojāejas vietu siltumkarte</a></li><li><a href="#tabula">Eksperimentu tabula</a></li></ol></nav>
+
+<section><h2>Kopsavilkums</h2>
+<p>Vidēji 3 kursa kartēs nejaušais aģents apēd 0,0 ābolus, bāzes aģents — 11,4,
+labākais aģents — 42,5 (skat. 3. att.). Bāzes aģents kartēs ar sienām iestrēgst riņķošanā
+(skat. 4. att.). To novērš treniņš visās kartēs un pazīme par jau apmeklētajām šūnām
+(skat. 1. att. un eksperimentu tabulu).</p></section>
+
+<section id="att1"><h2>1. att. Mācīšanās līknes</h2>
+<img src="fig1_macisanas_likne.png" alt="Āboli pa spēlēm un slīdošais vidējais katram eksperimentam">
+<p class="concl">Punkti ir āboli vienā treniņa spēlē, līnija — slīdošais vidējais. Ar nemainīgu ε = 0,1 (E1)
+līkne apstājas pie apmēram 7,1 āboliem. Pārējās līknes sāk augt tikai tad, kad ε kļūst mazs, un
+E6 treniņa beigās vidēji apēd 23,6 ābolus. Treniņā daļa gājienu ir nejauši,
+tāpēc šie skaitļi ir mazāki nekā turnīra spēlēs (skat. 3. att.).</p></section>
+
+<section id="att2"><h2>2. att. Pirms un pēc</h2>
+<div class="gifs"><figure><img src='fig2_posms_1.gif' alt='Čūskas spēle pēc 10 spēlēm'><figcaption>pēc 10 spēlēm: 0 āboli, 6 soļi</figcaption></figure><figure><img src='fig2_posms_2.gif' alt='Čūskas spēle pēc 100 spēlēm'><figcaption>pēc 100 spēlēm: 0 āboli, 7 soļi</figcaption></figure><figure><img src='fig2_posms_3.gif' alt='Čūskas spēle pēc 1000 spēlēm'><figcaption>pēc 1000 spēlēm: 4 āboli, 77 soļi</figcaption></figure><figure><img src='fig2_posms_4.gif' alt='Čūskas spēle gala aģents (11500 spēles)'><figcaption>gala aģents (11500 spēles): 57 āboli, 1103 soļi</figcaption></figure></div>
+<p class="concl">Viena un tā pati spēle (karte_2, seed 42) ar E6 tabulu dažādos
+treniņa brīžos: 0, 0, 4, 57 āboli. Ar katru posmu čūska apēd vairāk ābolu, pirms spēle beidzas. Katrs GIF rāda ne vairāk kā pirmos 260 spēles soļus.</p></section>
+
+<section id="att3"><h2>3. att. Aģentu salīdzinājums</h2>
+<img src="fig3_salidzinajums.png" alt="Nejaušā, bāzes un labākā aģenta vidējie āboli katrā kartē">
+<p class="concl">Labākais aģents pārspēj bāzes aģentu visās kartēs. Lielākā starpība ir kartēs ar sienām:
+karte_3 dod 39,0 pret 2,2 āboliem. Savā kartē, kurā aģents
+nav trenēts, tas apēd 27,9 ābolus (bāzes aģents — 1,6).</p></section>
+
+<section id="att4"><h2>4. att. Nāves iemesli</h2>
+<img src="fig4_naves_iemesli.png" alt="Spēles beigu iemesli katrā kartē bāzes un labākajam aģentam">
+<p class="concl">Bāzes aģentam kartē karte_3 biežākais iemesls ir riņķošana (bads) (19 no 20): tas neredz sienu
+starp galvu un ābolu un staigā turp un atpakaļ. Labākajam aģentam tur biežākais iemesls ir
+ķermenis (14 no 20), tātad čūska mirst vēlāk, kad tā jau ir gara.</p></section>
+
+<section id="att5"><h2>5. att. Bojāejas vietu siltumkarte</h2>
+<img src="fig5_siltumkarte.png" alt="Šūnas, kurās čūska iet bojā, uzzīmētas uz kartēm">
+<p class="concl">Katrai kartei izspēlētas 200 papildu spēles (seed 1000–1199), jo 20 spēlēs punktu
+ir par maz. Gaišāka šūna nozīmē vairāk nāvju. Bāzes aģentam kartē “sava karte” 68 spēles
+beidzas vienā un tajā pašā šūnā, jo tur tas riņķo. Labākajam aģentam lielākais skaits vienā šūnā ir 18,
+un nāves vietas ir izkliedētas pa visu laukumu.</p></section>
+
+<section id="tabula"><h2>Eksperimentu tabula</h2>
+<div class='scroll'><table><thead><tr><th>Nr.</th><th>Eksperiments</th><th>Kas mainīts</th><th>Spēles</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>sava karte</th><th>Vidēji 3 kursa kartēs</th></tr></thead><tbody><tr><td>E0</td><td>Nejaušais aģents</td><td>darbība ir nejauša</td><td class='n'>–</td><td class='n'>0,0</td><td class='n'>0,0</td><td class='n'>0,0</td><td class='n'>0,0</td><td class='n'>0,0</td></tr><tr class=''><td>E1</td><td>Bāzes aģents</td><td>basic_features, karte_1, ε = 0,1 nemainīgs</td><td class='n'>1000</td><td class='n'>19,3</td><td class='n'>12,8</td><td class='n'>2,2</td><td class='n'>1,6</td><td class='n'>11,4</td></tr><tr class=''><td>E2</td><td>+ ε samazināšana</td><td>ε no 1,0 līdz 0,01 pirmajos 60 % spēļu</td><td class='n'>1000</td><td class='n'>17,6</td><td class='n'>6,2</td><td class='n'>2,8</td><td class='n'>1,4</td><td class='n'>8,8</td></tr><tr class=''><td>E3</td><td>+ relatīvās pazīmes</td><td>ābola puse pret galvu, nevis debespuses (64 stāvokļi)</td><td class='n'>1000</td><td class='n'>25,6</td><td class='n'>3,9</td><td class='n'>3,5</td><td class='n'>1,8</td><td class='n'>11,0</td></tr><tr class=''><td>E4</td><td>+ attālums un strupceļš</td><td>brīvais attālums 3 virzienos un pazīme “aiz gājiena ir par maz vietas”</td><td class='n'>1000</td><td class='n'>30,0</td><td class='n'>4,2</td><td class='n'>1,7</td><td class='n'>0,3</td><td class='n'>12,0</td></tr><tr class=''><td>E5</td><td>+ treniņš 3 kartēs</td><td>karte_1, karte_2 un karte_3 pēc kārtas</td><td class='n'>3000</td><td class='n'>31,6</td><td class='n'>28,6</td><td class='n'>9,0</td><td class='n'>2,8</td><td class='n'>23,1</td></tr><tr class='best'><td>E6</td><td>+ apmeklēto šūnu atmiņa</td><td>pazīme “šajā šūnā jau biju kopš pēdējā ābola”, 12 000 spēļu</td><td class='n'>12000</td><td class='n'>46,5</td><td class='n'>41,9</td><td class='n'>39,0</td><td class='n'>27,9</td><td class='n'>42,5</td></tr><tr class=''><td>E7</td><td>E6 + cits atalgojums</td><td>treniņā +0,1 par soli tuvāk ābolam un −0,15 par soli tālāk</td><td class='n'>12000</td><td class='n'>43,6</td><td class='n'>38,5</td><td class='n'>42,1</td><td class='n'>34,9</td><td class='n'>41,4</td></tr></tbody></table></div>
+<p>Skaitļi ir vidējie āboli 20 turnīra spēlēs. Izcelta rinda ir aģents, kas saglabāts failā
+<code>q_table.json</code>. Tabulu E6 izvēlējās pēc validācijas spēlēm (seed
+200–219): labākā bija pēc 11500 spēlēm.
+Treniņš 3 kartēs (E5) kursa kartēs dod 23,1.
+Cits atalgojums (E7) dod 41,4 pret 42,5 bez tā.</p>
+</section>
+</main></body></html>

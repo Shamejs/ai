@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-label="Uzlabotā aģenta nāves iemesli">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="75" y="22" font-size="16" font-family="sans-serif" font-weight="bold">Uzlabotā aģenta nāves iemesli (20 spēles)</text>
+<line x1="75" y1="38.0" x2="865" y2="38.0" stroke="#e2e8f0"/>
+<line x1="75" y1="95.5" x2="865" y2="95.5" stroke="#e2e8f0"/>
+<line x1="75" y1="153.0" x2="865" y2="153.0" stroke="#e2e8f0"/>
+<line x1="75" y1="210.5" x2="865" y2="210.5" stroke="#e2e8f0"/>
+<line x1="75" y1="268.0" x2="865" y2="268.0" stroke="#e2e8f0"/>
+<rect x="149.8" y="233.5" width="48" height="34.5" fill="#64748b"/>
+<rect x="149.8" y="38.0" width="48" height="195.5" fill="#f59e0b"/>
+<rect x="149.8" y="38.0" width="48" height="0.0" fill="#10b981"/>
+<text x="173.8" y="288" text-anchor="middle" font-size="12">karte_1</text>
+<rect x="347.2" y="210.5" width="48" height="57.5" fill="#64748b"/>
+<rect x="347.2" y="72.5" width="48" height="138.0" fill="#f59e0b"/>
+<rect x="347.2" y="38.0" width="48" height="34.5" fill="#10b981"/>
+<text x="371.2" y="288" text-anchor="middle" font-size="12">karte_2</text>
+<rect x="544.8" y="210.5" width="48" height="57.5" fill="#64748b"/>
+<rect x="544.8" y="72.5" width="48" height="138.0" fill="#f59e0b"/>
+<rect x="544.8" y="38.0" width="48" height="34.5" fill="#10b981"/>
+<text x="568.8" y="288" text-anchor="middle" font-size="12">karte_3</text>
+<rect x="742.2" y="130.0" width="48" height="138.0" fill="#64748b"/>
+<rect x="742.2" y="95.5" width="48" height="34.5" fill="#f59e0b"/>
+<rect x="742.2" y="38.0" width="48" height="57.5" fill="#10b981"/>
+<text x="766.2" y="288" text-anchor="middle" font-size="12">karte_4</text>
+<rect x="75" y="305" width="12" height="12" fill="#64748b"/>
+<text x="92" y="316" font-size="11">Siena/mala</text>
+<rect x="225" y="305" width="12" height="12" fill="#f59e0b"/>
+<text x="242" y="316" font-size="11">Ķermenis</text>
+<rect x="375" y="305" width="12" height="12" fill="#10b981"/>
+<text x="392" y="316" font-size="11">Riņķošana</text>
+</svg>

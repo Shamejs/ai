@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Čūska, kas mācās — atskaite</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:1080px;margin:32px auto;padding:0 20px;color:#253044}
+h1,h2{line-height:1.2}h2{margin-top:42px}figure{margin:12px 0 24px}
+img{max-width:100%;height:auto;border:1px solid #e6e9ef;border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;border-bottom:1px solid #e6e9ef;text-align:left}
+th{background:#f4f6f9}.note{background:#f4f6f9;padding:14px;border-radius:8px}
+</style></head><body>
+<h1>Čūska, kas mācās — Q-learning</h1>
+<p>Eksperimenti atkārtojami ar <code>seed=42</code>. Vērtēšanas spēlēm lietoti seed 42–61,
+bet apmācības vide izmanto atsevišķus seed no 100000. E5 tabulu izvēlējās pēc atsevišķas
+validācijas (seed 200–219), nevis turnīra rezultātiem. Q-learning apmācības spēlēs
+reģistrētas 0 uzvaras. Atsevišķi pārbaudīta programmēta Hamiltona
+cikla politika, kas, sekojot maršrutam, aizpilda visu karti.</p>
+<h2>1. Mācīšanās līkne</h2>
+<p>Līnijas rāda slīdošo vidējo 50 spēlēm; blāvās līnijas rāda katras spēles rezultātu.</p>
+<img src="learning_curve.svg" alt="Mācīšanās līkne ar slīdošo vidējo">
+<h2>2. Pirms un pēc</h2>
+<p>Attēlotas testa spēles pēc attiecīgā apmācības posma, nevis apmācības trajektorijas.</p>
+<div class="cards"><figure><img src="stage_10.svg" alt="Stāvoklis pēc 10 spēlēm"><figcaption>Pēc 10 spēlēm</figcaption></figure><figure><img src="stage_100.svg" alt="Stāvoklis pēc 100 spēlēm"><figcaption>Pēc 100 spēlēm</figcaption></figure><figure><img src="stage_1000.svg" alt="Stāvoklis pēc 1000 spēlēm"><figcaption>Pēc 1000 spēlēm</figcaption></figure><figure><img src="stage_10.svg" alt="Stāvoklis pēc 10 spēlēm"><figcaption>Pēc 10 spēlēm</figcaption></figure><figure><img src="stage_100.svg" alt="Stāvoklis pēc 100 spēlēm"><figcaption>Pēc 100 spēlēm</figcaption></figure><figure><img src="stage_1000.svg" alt="Stāvoklis pēc 1000 spēlēm"><figcaption>Pēc 1000 spēlēm</figcaption></figure></div>
+<h2>3. Aģentu salīdzinājums</h2>
+<p>Q-learning kolonna rāda iemācītās politikas rezultātu. Drošā cikla kolonna ir
+atsevišķa, programmēta politika (20 seed), nevis Q-learning sniegums.</p>
+<img src="comparison.svg" alt="Nejaušā, bāzes un labākā aģenta salīdzinājums">
+<table><thead><tr><th>Karte</th><th>Uzvaras</th><th>Āboli</th><th>Maks. gājieni</th></tr></thead><tbody><tr><td>karte_1</td><td>20/20</td><td>193.0</td><td>10200</td></tr><tr><td>karte_2</td><td>20/20</td><td>185.0</td><td>9490</td></tr><tr><td>karte_3</td><td>20/20</td><td>175.0</td><td>8532</td></tr><tr><td>sava</td><td>20/20</td><td>181.0</td><td>9187</td></tr></tbody></table>
+<p>Drošais cikls uzvarēja 80 no 80 pilnas spēles. Šīm pilnajām spēlēm nav kopējā gājienu limita; turnīra izpildītājs spēli pārtrauc pēc 5000 gājieniem.</p>
+<h2>4. Spēļu beigu iemesli</h2>
+<p>E5 biežākie spēļu beigu iemesli katrā kartē; uzvara ir atsevišķi uzskaitīta.</p>
+<img src="deaths.svg" alt="Nāves iemesli kartēs">
+<h2>5. Nāves vietu siltumkartes</h2>
+<p>Sarkans tonis atbilst vietām, kurās E5 aģents sadūrās 20 vērtēšanas spēlēs.</p>
+<div class="cards"><figure><img src="heat_karte_1.svg" alt="Nāves vietu siltumkarte karte_1"><figcaption>karte_1 — biežākās nāves vietas</figcaption></figure><figure><img src="heat_karte_2.svg" alt="Nāves vietu siltumkarte karte_2"><figcaption>karte_2 — biežākās nāves vietas</figcaption></figure><figure><img src="heat_karte_3.svg" alt="Nāves vietu siltumkarte karte_3"><figcaption>karte_3 — biežākās nāves vietas</figcaption></figure><figure><img src="heat_sava.svg" alt="Nāves vietu siltumkarte sava"><figcaption>sava — biežākās nāves vietas</figcaption></figure></div>
+<h2>Eksperimentu kopsavilkums</h2>
+<table><thead><tr><th>Nr.</th><th>Izmaiņa</th><th>Spēles</th><th>karte_1</th>
+<th>karte_2</th><th>karte_3</th><th>Vidēji</th><th>Sava karte</th></tr></thead>
+<tbody><tr><td>E1</td><td>Bāzes pazīmes</td><td>1000</td><td>19.0</td><td>8.0</td><td>2.9</td><td>10.0</td><td>6.3</td></tr><tr><td>E2</td><td>ε samazināšana</td><td>1000</td><td>15.9</td><td>17.8</td><td>7.2</td><td>13.6</td><td>9.8</td></tr><tr><td>E3</td><td>Papildu lokālās pazīmes</td><td>1000</td><td>1.8</td><td>0.9</td><td>0.2</td><td>1.0</td><td>0.1</td></tr><tr><td>E4</td><td>Treniņš vairākās kartēs</td><td>6000</td><td>22.6</td><td>24.2</td><td>13.8</td><td>20.2</td><td>5.4</td></tr><tr><td>E5</td><td>Atmiņa un progresīvs atalgojums</td><td>30000</td><td>29.2</td><td>21.9</td><td>20.5</td><td>23.9</td><td>19.7</td></tr></tbody></table>
+<h2>Secinājumi</h2>
+<div class="note"><p><b>Vairākas izmaiņas:</b> E2 samazina ε, E3 pievieno tuvāko šķēršļu
+attālumu un pieejamo izeju skaitu, E4 trenējas trīs kartēs, bet E5 izmanto atmiņu par
+šūnām kopš ābola, īsāku lokālo risku un progresīvu atalgojumu. Nevienā eksperimentā
+netiek lietots BFS vai gatavs maršruts. Turnīra hibrīda aģents papildus Q-learning
+izmanto iepriekš aprēķinātu Hamiltona ciklu kartēm, kuram tas ir saglabāts.</p>
+<p><b>E3 rezultāts:</b> ar papildu pazīmēm stāvokļu kombināciju skaits aug, un 1000 spēļu
+nepietika, lai šī tabula iemācītos drošu politiku. E5 papildus izmanto mazāku relatīvo
+rezerves tabulu gadījumiem, kad detalizētā stāvoklī pieredzes vēl ir maz.</p>
+<p><b>Sienas:</b> bāzes stāvoklis redz tikai tiešo sadursmes risku, čūskas virzienu un
+ābola debespusi. Tas nespēj atšķirt situācijas, kurās ābolu aizšķērso siena, tāpēc
+kartēs ar šķēršļiem vajadzīga pieredze tieši šajās kartēs.</p>
+<p><b>Pārnese:</b> sava karte netika izmantota E5 apmācībā. Tās rezultāts tabulā rāda,
+cik labi apgūtās pazīmes pārnesas uz nepazīstamu šķēršļu izvietojumu.</p>
+<p><b>Q-learning pret maršrutu:</b> Q-learning darbību vērtības apgūst no izmēģinājumiem
+un atalgojuma. Hamiltona cikls ir skaidri programmēta droša rezerve; tā nav iemācīta
+politika un netiek izmantota Q-learning eksperimentu rezultātu apgalvošanai.</p>
+</div></body></html>

@@ -1,11 +1,12 @@
-# 5-rindu Tic-Tac-Toe (ar Swap2) — Tehniskā specifikācija
+# 5-rindu Tic-Tac-Toe (ar Swap2) — noteikumi un specifikācija
 
 ## 1. Spēles pamatnoteikumi
 * **Laukums:** Kvadrātveida režģis `15 x 15` (indeksi `0` līdz `14`).
 * **Simboli:**
   * `"_"` — tukša rūtiņa
-  * `"X"` — 1. spēlētājs (melnie)
-  * `"O"` — 2. spēlētājs (baltie)
+  * `"X"` — melnie
+  * `"O"` — baltie
+  * Kurš spēlē ar kuru simbolu, nosaka Swap2 atklātne.
 * **Uzvara:** Spēlētājs uzvar, ja pēc viņa gājiena uz laukuma izveidojas vismaz **5 vienādi simboli pēc kārtas** horizontāli, vertikāli vai pa diagonāli.
 * **Neizšķirts:** Ja visas `225` rūtiņas ir aizpildītas un nevienam nav 5 pēc kārtas.
 
@@ -17,13 +18,13 @@
    * **`TAKE_O`** — 2. spēlētājs spēlē ar `"O"`, 1. spēlētājs spēlē ar `"X"`. Nākamo (4.) gājienu veic `"O"`.
    * **`TAKE_X`** — 2. spēlētājs spēlē ar `"X"`, 1. spēlētājs spēlē ar `"O"`. Nākamo (4.) gājienu veic `"O"`.
    * **`PLACE_TWO`** — 2. spēlētājs novieto uz brīvām rūtiņām vēl vienu `"X"` un vienu `"O"`, un krāsas izvēli nodod 1. spēlētājam.
-3. **1. spēlētājs** (tikai pēc `PLACE_TWO`) izvēlas spēlēt ar `"X"` vai `"O"`. Spēle turpinās ar secīgiem gājieniem.
+3. **1. spēlētājs** (tikai pēc `PLACE_TWO`) izvēlas spēlēt ar `"X"` vai `"O"`. Nākamo (6.) gājienu veic `"O"`, un spēle turpinās ar secīgiem gājieniem.
 
 ---
 
 ## 3. Faila struktūra un prasības
-Katrs dalībnieks iesniedz vienu Python moduli ar spēles funkcijām:
-`studenti/vards_uzvards/bot.py`
+Katrs dalībnieks ar Pull Request iesniedz vienu Python moduli ar spēles funkcijām:
+`tic-tac-toe/<vards_uzvards>/bot.py` (turnīrs meklē arī `studenti/<mape>/bot.py`, bet citas dziļākas mapes ne).
 Cits modulis apstrādā grafisko interfeisu un importē šo moduli.
 Funkcijas ir nodalītas, lai boti varētu sacensties savā starpā.
 
@@ -31,7 +32,13 @@ Funkcijas ir nodalītas, lai boti varētu sacensties savā starpā.
 * Modulis nedrīkst saturēt `input()` izsaukumus.
 * Importējot moduli, nedrīkst automātiski palaisties spēles cikls vai GUI (visam palaišanas kodam jāatrodas zem `if __name__ == "__main__":`).
 * Kods nedrīkst modificēt ieejas sarakstu `board` pa tiešo (vai arī pirms izmaiņām jāveic kopēšana).
-* Maksimālais izpildes laiks vienam gājienam: `1.0` sekunde.
+* Maksimālais izpildes laiks vienam izsaukumam (gājienam vai Swap2 lēmumam): `1.0` sekunde.
+
+### Sodi un punkti
+* Ja bots pārsniedz laiku, izmet kļūdu vai atgriež nelegālu rezultātu, tas **uzreiz zaudē partiju** (tehniskais zaudējums).
+* Uzvara — 1 punkts, neizšķirts — 0,5, zaudējums — 0.
+* Katrs pāris noklusējumā spēlē 2 partijas, mainot to, kurš sāk.
+* Vienādu punktu gadījumā augstāk ir bots ar vairāk uzvarām, pēc tam — ar mazāk tehniskajiem zaudējumiem.
 
 ---
 
@@ -83,10 +90,11 @@ Funkcijas ir nodalītas, lai boti varētu sacensties savā starpā.
 ---
 
 ## 5. Grafiskā interfeisa (GUI) saderība
-* GUI skriptam (piemēram, `gui.py` tajā pašā mapē) ir jāimportē `get_move` un Swap2 funkcijas no sava `bot.py` (`from bot import get_move, swap2_propose, swap2_respond, swap2_final_choice`).
+* Savs GUI nav obligāts. Ja to veido, GUI skriptam (piemēram, `gui.py` tajā pašā mapē) ir jāimportē `get_move` un Swap2 funkcijas no sava `bot.py` (`from bot import get_move, swap2_propose, swap2_respond, swap2_final_choice`).
 * Spēles loģika un AI lēmumu pieņemšana nedrīkst būt ielikta GUI pogu apstrādātājos — GUI tikai nolasa laukuma stāvokli, padod to `bot.py` funkcijām un attēlo atgrieztās koordinātas.
 
-## 6. Spēles palaišana
-* Grafisko cilvēka un bota spēli palaiž ar `python gui.py` no projekta mapes.
+---
+
+## 6. Spēle pret botu
 * Pirms spēles var izvēlēties botu un to, kurš sāk. `Swap2` ļauj otrajam spēlētājam izvēlēties krāsu vai novietot vēl divas figūras, pēc kā pirmais izvēlas krāsu, mazinot pirmā gājiena priekšrocību.
 * Uzvara tiek noteikta piecām vienādām figūrām pēc kārtas; ja laukums piepildās bez uzvarētāja, spēle beidzas neizšķirti.

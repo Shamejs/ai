@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>IMDB Sentiment Report</title>
+<style>
+body{font-family:Arial,sans-serif;margin:24px;background:#f5f7fa;color:#222}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(160px,1fr));gap:12px}
+.card{background:white;border-radius:10px;padding:16px;box-shadow:0 2px 8px #ccc}
+.card b{display:block;font-size:28px;color:#294c7a}
+table{border-collapse:collapse;width:100%;background:white}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(300px,1fr));gap:16px}
+.gallery img{width:100%;background:white;border:1px solid #ddd}
+</style></head><body>
+<h1>IMDB Sentiment Classifier Report</h1>
+<p><b>Label meanings:</b> 0 = Negative (bad) | 1 = Positive (good)</p>
+<div class="cards">
+<div class="card">Best model<b>Tuned + slang</b></div>
+<div class="card">Accuracy<b>90.48%</b></div>
+<div class="card">F1-score<b>90.50%</b></div>
+<div class="card">ROC-AUC<b>0.9663</b></div>
+</div>
+<h2>Experiments</h2>
+<table><tr><th>Experiment</th><th>Accuracy</th><th>F1-score</th></tr><tr><td>Baseline</td><td>0.8868</td><td>0.8870</td></tr><tr><td>Bigrams</td><td>0.8964</td><td>0.8968</td></tr><tr><td>Negation stopwords removed</td><td>0.8948</td><td>0.8952</td></tr><tr><td>English stopwords</td><td>0.8848</td><td>0.8852</td></tr><tr><td>Tuned + slang</td><td>0.9048</td><td>0.9050</td></tr><tr><td>Naive Bayes</td><td>0.8798</td><td>0.8783</td></tr></table>
+<h2>Graphical reports</h2>
+<div class="gallery">
+<img src="experiments.png" alt="Experiment comparison">
+<img src="confusion_matrix.png" alt="Confusion matrix">
+<img src="feature_importance.png" alt="Feature importance">
+<img src="confidence_histogram.png" alt="Confidence histogram">
+<img src="roc_curve.png" alt="ROC curve">
+<img src="precision_recall_curve.png" alt="Precision recall curve">
+<img src="accuracy_by_length.png" alt="Accuracy by review length">
+</div>
+<p><a href="top_errors.html">Top 3 raw error reviews</a> |
+<a href="highlighted_errors.html">Highlighted error reviews</a></p>
+</body></html>

@@ -14,7 +14,9 @@ from tkinter import ttk
 BOARD_SIZE = 15
 WIN_LEN = 5
 MOVE_TIMEOUT = 1.0  # Sekundes vienam gājienam / Swap2 lēmumam
-BOTS_PATTERNS = ("tic-tac-toe/*/bot.py", "studenti/*/bot.py")
+# Ceļi tiek rēķināti no šī faila, tāpēc turnīru var palaist no jebkuras mapes
+ROOT = Path(__file__).resolve().parent
+BOTS_PATTERNS = (str(ROOT / "*" / "bot.py"), str(ROOT / "studenti" / "*" / "bot.py"))
 
 
 def create_board() -> list[list[str]]:

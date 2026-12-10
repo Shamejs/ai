@@ -1,5 +1,6 @@
 import unittest
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 from .tournament import BotPlayer, find_text_matches, hand_value, is_natural, make_shoe
 
@@ -43,8 +44,23 @@ class RoundTests(unittest.TestCase):
             pass
 
     class Variable:
+        def __init__(self, value=True):
+            self.value = value
+
         def get(self):
-            return True
+            return self.value
+
+    class Scheduler:
+        def __init__(self):
+            self.callbacks = []
+            self.update_count = 0
+
+        def after(self, _delay, callback):
+            self.callbacks.append(callback)
+            return len(self.callbacks)
+
+        def update_idletasks(self):
+            self.update_count += 1
 
     def run_round(self, draw_order, decide_action, place_bet=None, bankroll=100):
         from .tournament import BlackjackTournament
@@ -77,6 +93,56 @@ class RoundTests(unittest.TestCase):
         app._draw_table = lambda: None
         app.play_next_round()
         return app.bots[0], app
+
+    def make_auto_app(self, rounds, batch_size, bankrolls, draw_order=None):
+        from .tournament import BlackjackTournament
+
+        bot_module = SimpleNamespace(
+            place_bet=lambda bankroll, history, decks_remaining: 10,
+            decide_action=lambda hand, upcard, history, can_double, can_split: "STAND",
+        )
+        app = BlackjackTournament.__new__(BlackjackTournament)
+        app.bots = [
+            BotPlayer(f"Bot{index}", bot_module, bankroll)
+            for index, bankroll in enumerate(bankrolls)
+        ]
+        app.round_number = 0
+        app.settings = {
+            "rounds": rounds,
+            "decks": 1,
+            "cut_percent": 75,
+            "delay_ms": 0,
+            "step_ms": 0,
+            "batch_size": batch_size,
+        }
+        filler = ["2S", "3S", "4S", "5S", "7S", "9S", "JS", "QS"]
+        app.shoe = (
+            filler + list(reversed(draw_order))
+            if draw_order is not None
+            else make_shoe(1)
+        )
+        app.history = []
+        app.dealer_hand = []
+        app.dealer_hole_hidden = False
+        app.phase = "ready"
+        app.auto_running = True
+        app.after_id = None
+        app.animation_after_id = None
+        app.bot_action_iterator = None
+        app.fast_batch_active = False
+        app.fast_mode_var = self.Variable()
+        app.last_standing_var = self.Variable(False)
+        app.auto_dealer_var = self.Variable()
+        app.auto_button = self.Button()
+        app.hit_button = self.Button()
+        app.stand_button = self.Button()
+        app.root = self.Scheduler()
+        app._log = Mock()
+        app._set_status = Mock()
+        app._refresh_scoreboard = Mock()
+        app._draw_table = Mock()
+        app._refresh_log = Mock()
+        return app
 
     def test_push_returns_the_original_bet(self):
         bot, app = self.run_round(
@@ -132,6 +198,70 @@ class RoundTests(unittest.TestCase):
                     bankroll=bankroll,
                 )
                 self.assertEqual(bot.hands[0]["bet"], expected_bet)
+
+    def test_fast_mode_runs_rounds_in_batches_and_refreshes_scores_each_round(self):
+        app = self.make_auto_app(rounds=5, batch_size=2, bankrolls=[1000])
+
+        app._run_fast_batch()
+
+        self.assertEqual(app.round_number, 2)
+        self.assertEqual(app._refresh_scoreboard.call_count, 2)
+        self.assertEqual(app._draw_table.call_count, 1)
+        self.assertEqual(len(app.root.callbacks), 1)
+
+    def test_fast_mode_stops_when_one_bot_remains(self):
+        app = self.make_auto_app(
+            rounds=10000,
+            batch_size=1000,
+            bankrolls=[10, 10],
+            draw_order=["TH", "2H", "6H", "TD", "3H", "TH", "2C"],
+        )
+        app.last_standing_var = self.Variable()
+
+        app._run_fast_batch()
+
+        self.assertEqual(app.round_number, 1)
+        self.assertEqual(app.phase, "finished")
+        self.assertEqual(app.bots[0].bankroll, 20)
+        self.assertEqual(app.bots[1].bankroll, 0)
+        self.assertEqual(app.root.callbacks, [])
+
+    def test_live_mode_redraws_cards_after_each_action(self):
+        app = self.make_auto_app(
+            rounds=2,
+            batch_size=1,
+            bankrolls=[100],
+            draw_order=["TH", "6H", "8D", "TD", "2C"],
+        )
+        app.auto_running = False
+        app.fast_mode_var = self.Variable(False)
+        app.last_standing_var = self.Variable(False)
+
+        app.play_next_round()
+        self.assertEqual(app.phase, "players")
+        while app.root.callbacks:
+            app.root.callbacks.pop(0)()
+
+        self.assertEqual(app.phase, "round_done")
+        self.assertGreaterEqual(app._draw_table.call_count, 4)
+
+    def test_stopping_auto_finishes_the_current_animated_round(self):
+        app = self.make_auto_app(
+            rounds=2,
+            batch_size=1,
+            bankrolls=[100],
+            draw_order=["TH", "6H", "8D", "TD", "2C"],
+        )
+        app.fast_mode_var = self.Variable(False)
+        app.play_next_round()
+
+        app.stop_auto()
+        while app.root.callbacks:
+            app.root.callbacks.pop(0)()
+
+        self.assertEqual(app.phase, "round_done")
+        self.assertFalse(app.auto_running)
+        self.assertEqual(app.root.callbacks, [])
 
 
 if __name__ == "__main__":

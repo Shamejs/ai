@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-learning čūskas atskaite</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#172033}
+h1,h2{line-height:1.2} section{margin:2.5rem 0} img{max-width:100%;height:auto;border:1px solid #cbd5e1}
+figure{display:inline-block;vertical-align:top;margin:1rem 1rem 1rem 0;max-width:48%} figcaption{font-size:.9rem}
+table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:.4rem .7rem;text-align:left}
+</style></head><body>
+<h1>Čūska, kas mācās: Q-learning</h1>
+<p>Novērtēšanā izmantotas sēklas 42–61 (20 spēles katrā kartē); tās nav izmantotas apmācībai.
+Apmācības nejaušo ģeneratoru sākuma sēkla ir 42, bet spēļu sēklas ir ārpus turnīra diapazona.</p>
+<section><h2>1. Mācīšanās līkne</h2><img src="learning_curve.svg" alt="Mācīšanās līkne">
+<p>Blāvā līnija rāda ābolus katrā spēlē, bet košā līnija — 50 spēļu slīdošo vidējo katram eksperimentam. Slīdošā vidējā ļauj salīdzināt mācīšanās tendences, nevis paļauties uz vienu nejaušu epizodi.</p></section>
+<section><h2>2. Pirms un pēc</h2><figure><img src="snapshot_10.svg" alt="Čūska pēc 10 treniņa spēlēm"><figcaption>Pēc 10 spēlēm: viena mantkārīga demonstrācijas spēle kartē karte_1.</figcaption></figure><figure><img src="snapshot_100.svg" alt="Čūska pēc 100 treniņa spēlēm"><figcaption>Pēc 100 spēlēm: viena mantkārīga demonstrācijas spēle kartē karte_1.</figcaption></figure><figure><img src="snapshot_1000.svg" alt="Čūska pēc 1000 treniņa spēlēm"><figcaption>Pēc 1000 spēlēm: viena mantkārīga demonstrācijas spēle kartē karte_1.</figcaption></figure>
+<p>Attēli rāda aģenta mantkārīgo demonstrācijas spēli pēc norādītā apmācības spēļu skaita, nevis iepriekš ierakstītu trajektoriju.</p></section>
+<section><h2>3. Aģentu salīdzinājums</h2><img src="comparison.svg" alt="Aģentu salīdzinājums">
+<p>Vidējais ābolu skaits ir aprēķināts 20 deterministiskās spēlēs katrā kartē. karte_4 ir pārneses karte, kas nav izmantota apmācībā.</p>
+<table><thead><tr><th>Aģents</th><th>Karte</th><th>Vidēji āboli</th><th>Uzvaras</th></tr></thead><tbody><tr><td>Nejaušais</td><td>karte_1</td><td>0.15</td><td>0</td></tr><tr><td>Nejaušais</td><td>karte_2</td><td>0.20</td><td>0</td></tr><tr><td>Nejaušais</td><td>karte_3</td><td>0.15</td><td>0</td></tr><tr><td>Nejaušais</td><td>karte_4</td><td>0.00</td><td>0</td></tr><tr><td>Bāzes Q</td><td>karte_1</td><td>17.60</td><td>0</td></tr><tr><td>Bāzes Q</td><td>karte_2</td><td>6.65</td><td>0</td></tr><tr><td>Bāzes Q</td><td>karte_3</td><td>2.60</td><td>0</td></tr><tr><td>Bāzes Q</td><td>karte_4</td><td>1.55</td><td>0</td></tr><tr><td>Labākais Q</td><td>karte_1</td><td>15.35</td><td>0</td></tr><tr><td>Labākais Q</td><td>karte_2</td><td>8.15</td><td>0</td></tr><tr><td>Labākais Q</td><td>karte_3</td><td>9.55</td><td>0</td></tr><tr><td>Labākais Q</td><td>karte_4</td><td>2.00</td><td>0</td></tr></tbody></table></section>
+<section><h2>4. Nāves iemesli</h2><img src="death_reasons.svg" alt="Nāves iemesli pa kartēm">
+<p>Siena/mala apzīmē sadursmi ar šķērsli vai robežu, ķermenis — ar savu ķermeni, riņķošana — bada/soļu limitu.</p></section>
+<section><h2>5. Nāves siltumkartes</h2><figure><img src="heatmap_karte_1.svg" alt="karte_1 nāves siltumkarte"><figcaption>karte_1: sarkanāka šūna norāda uz biežāku sadursmes vietu.</figcaption></figure><figure><img src="heatmap_karte_2.svg" alt="karte_2 nāves siltumkarte"><figcaption>karte_2: sarkanāka šūna norāda uz biežāku sadursmes vietu.</figcaption></figure><figure><img src="heatmap_karte_3.svg" alt="karte_3 nāves siltumkarte"><figcaption>karte_3: sarkanāka šūna norāda uz biežāku sadursmes vietu.</figcaption></figure><figure><img src="heatmap_karte_4.svg" alt="karte_4 nāves siltumkarte"><figcaption>karte_4: sarkanāka šūna norāda uz biežāku sadursmes vietu.</figcaption></figure>
+<p>Siltumkartē atzīmētas uzlabotā aģenta pēdējās/liktenīgās šūnas novērtēšanas spēlēs.</p></section>
+</body></html>

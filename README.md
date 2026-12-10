@@ -1,71 +1,99 @@
 # AI kursa projekti
 
+<<<<<<< HEAD
 Šajā repozitorijā ir četras Python projektu grupas:
 
 1. [Labirinti](#labirinti)
 2. [Tic-Tac-Toe ar Swap2](#tic-tac-toe-ar-swap2)
 3. [Blackjack ar kāršu skaitīšanas botu](#blackjack-ar-kāršu-skaitīšanas-botu)
 4. [Game of Life un Pocket Party](#game-of-life-un-pocket-party)
+=======
+## Iesniegtie darbi
 
-## Labirinti
+Atjaunots 2026-12-10 13:52. **X** — darbs ir iesniegts, **–** — nav iesniegts,
+tukšs lauks — darbs vēl nav uzdots.
+Tabula rāda tikai to, vai darbs ir iesniegts, nevis tā vērtējumu.
+Piezīmēs zem tabulas norādīti arī liekie faili un tas, kas vēl jāizlabo.
+>>>>>>> db191a621f0deb15984b99a0354766ecfbcf1b56
 
-[`maze/`](maze/) satur vairākus atsevišķus labirintu risinātājus un spēles. Projekts ietver
-labirintu ielādi no teksta failiem, ceļa atrašanu, algoritmu salīdzināšanu, animāciju,
-grafisko interfeisu, vairāku līmeņu spēli un LAN režīmu.
+| Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| [Anete / Ance](https://github.com/Babushka007/ai) | X | X | – | X ¹ | X | X | – |
+| [Artūrs Krauklis](https://github.com/Krauklitis349-cloud/ai) ² | X | X | – ³ | X | X | – | X ⁴ |
+| [Karlis](https://github.com/Shamejs/ai) | X ⁵ | X | – | X | – | – | X ⁶ |
+| [Klāvs Barons-Kaupa](https://github.com/Klaavs451/ai) | X | X | X | X | X | X | X ⁷ |
+| [Undine Stafecka](https://github.com/undinestafecka1/ai) | X ⁸ | X | X | X | – | – | – |
+| [Valters](https://github.com/valt3rs/MI_kurss) | X | X | – | X ⁹ | – | – | – |
+| [Zane Goldmane](https://github.com/littlezany/ai) | X | X | X | X | X | X | X |
+| [Žans Sulojevs](https://github.com/exploit123321/ai) ¹⁰ | X | X | X | X | X | X | X |
+| [Ņikita](https://github.com/nikadon54-pixel/ai) | – | – | – | – | – | – | – |
 
-**Studentu devums:**
+¹ Lieks fails: `blackjack/Ance/RULES.md`, veca kopija no kopīgajiem noteikumiem.
 
-- **Anete (Ance)** — izveidoja [`Ance_maze.py`](maze/Ance_maze.py) un spēles versiju
-  [`Ance_maze_game.py`](maze/Ance_maze_game.py), tostarp labirintu algoritmus, līmeņus,
-  vārdus, varoņu izvēli, rezultātu saglabāšanu un LAN sacīkstes.
-- **Zane Goldmane** — izveidoja [`Zane maze/`](maze/Zane%20maze/) risinātāju ar Tkinter
-  izvēlni, animētu ceļu, mazām kartēm, testiem un palaišanas failu.
-- **Valters** — izstrādāja [`Valters_maze.py`](maze/Valters_maze.py), kurā ir vairāki ceļa
-  meklēšanas algoritmi un rediģējams/neatkarīgs labirinta skatītājs.
-- **Klāvs Barons-Kaupa** — izveidoja [`Klavs_maze.py`](maze/Klavs_maze.py) ar labirintu
-  risinātāja dashboardu, alternatīviem risinājumiem un smagu testkartīti.
-- **Karlis (GitHub `Shamejs`)** — pievienoja [`Karlis_maze.py`](maze/Karlis_maze.py) ar
-  karšu nolasīšanu, BFS un otras risināšanas metodes, CLI un grafisko interfeisu.
-- **Undine Stafecka** — izveidoja pilnvērtīgu labirintu spēli [`Undine_maze.py`](game-of-life/Undine/Undine_maze.py),
-  ar tematiskiem līmeņiem, spēles mehāniku, algoritmu analīzi un dokumentāciju.
-- **Eduards Rens** — sagatavoja kopējo [`maze/`](maze/) projektu un sākotnējās kartes,
-  apvienoja kontribūcijas un papildināja kopīgo README un testu vidi.
+² Game of Life, IMDB un Čūska paņemti no Artūra repozitorija 2026-12-04 bez Pull Request: tie bija mapē
+`tic-tac-toe/Arturs bez z/`. Tagad tie ir mapēs `game-of-life/Arturs/`, `imdb/Arturs/` un `snake/Arturs/`.
 
-Papildu instrukcijas: [`maze/README.md`](maze/README.md).
+³ Mapē `Arturs bez z/` ir tikai `gui.py`, identisks kopīgajam. Lai ieskaitītu darbu, jāiesūta savs `bot.py`.
 
-```powershell
-py -3.13 -m pip install -r maze\requirements.txt
-py -3.13 maze\Ance_maze.py
+⁴ Aģents trenēts ar paša pārveidotu vidi un citām kartēm (12 × 16 bez malu sienām, papildu `karte_4`), tāpēc
+README rezultāti nav salīdzināmi. `agent.py` turnīrā darbojas, bet `train.py`, `live.py` un `test_snake.py` meklē
+`karte_4` un ar kopīgo vidi nestrādā. Jāpārtrenē ar kopīgo `snake_env.py`.
+
+⁵ Fails `Game of life Kārlis.py` ir mapes `game-of-life/` saknē, nevis savā mapē `game-of-life/Karlis/`.
+
+⁶ Aģents kartēs, kuru sienas tas atpazīst, iet pa iepriekš aprēķinātu Hamiltona ciklu (`cycle.py`), un Q tabulu
+lieto tikai kā rezervi. Tā ir ar roku rakstīta stratēģija, ko noteikumi (4.1) aizliedz; aģentam jāmācās pašam.
+
+⁷ Iesniegtas divas versijas, `snake/Klavs/Klavs_v1/` un `snake/Klavs/Klavs_v2/`, un turnīrā piedalās abas.
+Vērtējumam jānorāda, kura ir galvenā, vai otra jāizņem.
+
+⁸ Liekie faili: `Thumbs.db` un divi `.webp` attēli; programma tos tieši nepiemin.
+
+⁹ Lieks fails: `final bot.py` (cits funkciju formāts, turnīrs to nelieto).
+
+¹⁰ Visi darbi iesniegti ar Pull Request #35–#41 un apvienoti ar `main` 2026-12-04.
+Katrs darbs ir savā mapē `<darbs>/zans_sulojevs/`. Agrāk iesniegtā spēle Pocket Party (PR #6) no repozitorija ir izņemta.
+
+Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
+
+## Darbi
+
+- **Game of Life** — Konveja šūnu simulācija ar grafisko saskarni un paša izdomātiem papildinājumiem. [Noteikumi](game-of-life/RULES.md) · [Apraksts](game-of-life/README.md)
+- **Labirints** — programma, kas nolasa labirintu no teksta faila, atrod un parāda ceļu no sākuma līdz mērķim. [Noteikumi](maze/RULES.md) · [Apraksts](maze/README.md)
+- **Tic-Tac-Toe** — bots 15 × 15 laukumam: uzvar 5 simboli pēc kārtas, atklātne Swap2. [Noteikumi](tic-tac-toe/RULES.md) · [Apraksts](tic-tac-toe/README.md)
+- **Blackjack** — bots, kas izvēlas likmi un gājienus un sacenšas turnīrā ar citiem botiem. [Noteikumi](blackjack/RULES.md) · [Apraksts](blackjack/README.md)
+- **IMDB** — modelis, kas pēc filmas atsauksmes teksta nosaka, vai tā ir pozitīva vai negatīva. [Noteikumi](imdb/RULES.md) · [Apraksts](imdb/README.md)
+- **Ceļa zīmes** — neironu tīkls, kas attēlā atpazīst vienu no 43 ceļa zīmju klasēm. [Noteikumi](signs/RULES.md) · [Apraksts](signs/README.md)
+- **Čūska** — čūska, kas spēlē pati un mācās no atalgojuma (Q-learning) kartēs ar sienām. [Noteikumi](snake/RULES.md) · [Apraksts](snake/README.md)
+
+## Jaunākā versija citā datorā
+
+Ja strādā vairākos datoros, pirms darba otrā datorā ielādē jaunāko versiju no GitHub:
+
+```
+git fetch origin
+git reset --hard origin/main
+git clean -fd
 ```
 
-## Tic-Tac-Toe ar Swap2
+Pēc šīm komandām mape būs tieši tāda pati kā `origin/main` GitHub.
 
-[`tic-tac-toe/`](tic-tac-toe/) satur 15 × 15 Tic-Tac-Toe spēli ar piecu zīmju uzvaru
-nosacījumu un Swap2 atklātni. [`main.py`](tic-tac-toe/main.py) atrod studējošo botus,
-izpilda aizsargātus gājienus ar taimautu, pārbauda valdības likumus un noslēdz turnīrus.
+**Uzmanību, šīs komandas neatgriezeniski izdzēš lokālās izmaiņas:**
 
-**Studentu devums:**
+- `git reset --hard` izdzēš visas nesaglabātās (ne-commit) izmaiņas failos, kas jau ir repozitorijā.
+- `git reset --hard` izdzēš arī lokālos commit, kas nav aizsūtīti ar `git push`.
+- `git clean -fd` izdzēš jaunus failus un mapes, kas vēl nav pievienoti ar `git add`, piemēram, tikko izveidotu `bot.py`.
+- Faili, kas minēti `.gitignore` (dati mapē `data/`, `*.csv`, uztrenētie svari `*.pt` un `*.keras`, `.venv/`), paliek, jo `git clean` bez `-x` tos neaiztiek.
 
-- **Eduards Rens** — definēja spēles specifikāciju [`RULES.md`](tic-tac-toe/RULES.md),
-  izveidoja turnīra dzinēju, botu ielādi, Swap2 spēles loģiku, GUI un testus.
-- **Zane Goldmane** — izveidoja [`Zane G/bot.py`](tic-tac-toe/Zane%20G/bot.py) ar
-  uzvara analīzi un meklēšanu, papildus `GUI` un pilnīgu bota moduļa versiju.
-- **Undine Stafecka** — izveidoja [`Undine/bot.py`](tic-tac-toe/Undine/bot.py) ar
-  stratēģisku gājienu novērtēšanu un [`Undine/gui.py`](tic-tac-toe/Undine/gui.py)
-  grafisko interfeisu.
-- **Kristers Kalniņš** — izveidoja [`kristers_kalnins/bot.py`](tic-tac-toe/kristers_kalnins/bot.py)
-  ar laika ierobežotu meklēšanu un [`kristers_kalnins/gui.py`](tic-tac-toe/kristers_kalnins/gui.py).
-- **Pēteris Pūniņš** — izveidoja [`peteris_punins/bot.py`](tic-tac-toe/peteris_punins/bot.py)
-  ar spēles stāvokļa meklēšanu un atsevišķu [`peteris_punins/gui.py`](tic-tac-toe/peteris_punins/gui.py).
-- **Testa varianti** — [`Test1/`](tic-tac-toe/Test1/), [`Test2/`](tic-tac-toe/Test2/) un
-  [`Test4/`](tic-tac-toe/Test4/) satur alternatīvas bota politikas turnīra salīdzināšanai.
+Pirms palaišanas pārbaudi, vai nekas netiks pazaudēts:
 
-Palaišana:
-
-```powershell
-python tic-tac-toe/main.py
+```
+git status                  # nesaglabātās izmaiņas un jaunie faili
+git log origin/main..HEAD   # lokālie commit, kas nav GitHub
+git clean -nd               # ko izdzēstu git clean (neko nedzēš)
 ```
 
+<<<<<<< HEAD
 Tests:
 
 ```powershell
@@ -123,3 +151,7 @@ python server.py --open
 
 Uz Windows var izmantot [`Play Game.bat`](game-of-life/pocket-party/Play%20Game.bat).
 Detalizētas Pocket Party instrukcijas atrodas [`game-of-life/pocket-party/README.md`](game-of-life/pocket-party/README.md).
+=======
+Ja kaut ko gribi paturēt, pirms aiziešanas no pirmā datora izpildi `git add`, `git commit` un `git push`,
+vai arī noglabā izmaiņas ar `git stash -u` un vēlāk atjauno ar `git stash pop`.
+>>>>>>> db191a621f0deb15984b99a0354766ecfbcf1b56

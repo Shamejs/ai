@@ -1,0 +1,165 @@
+{
+ "seed": 42,
+ "experiments": [
+  {
+   "id": "E0",
+   "title": "Bez attīrīšanas",
+   "note": "neapstrādāts teksts, vārdi (1,1), LogReg",
+   "features": 68486,
+   "val_acc": 0.8854,
+   "val_f1": 0.886915334517466,
+   "test_acc": 0.87916,
+   "test_f1": 0.8793963830891453,
+   "seconds": 10.0,
+   "tuned": false
+  },
+  {
+   "id": "E1",
+   "title": "Bāzes modelis",
+   "note": "attīrīts teksts, TF-IDF vārdi (1,1), LogReg",
+   "features": 68475,
+   "val_acc": 0.8882,
+   "val_f1": 0.8895038545167029,
+   "test_acc": 0.87976,
+   "test_f1": 0.879942487419123,
+   "seconds": 10.2,
+   "tuned": false
+  },
+  {
+   "id": "E2",
+   "title": "+ bigrammas",
+   "note": "ngram_range=(1,2)",
+   "features": 1292705,
+   "val_acc": 0.8896,
+   "val_f1": 0.8909090909090909,
+   "test_acc": 0.88112,
+   "test_f1": 0.8821663626992309,
+   "seconds": 30.5,
+   "tuned": false
+  },
+  {
+   "id": "E3a",
+   "title": "max_features=5000",
+   "note": "(1,2), tikai 5000 biežākās pazīmes",
+   "features": 5000,
+   "val_acc": 0.8852,
+   "val_f1": 0.8864265927977839,
+   "test_acc": 0.88472,
+   "test_f1": 0.8854166666666666,
+   "seconds": 22.9,
+   "tuned": false
+  },
+  {
+   "id": "E3b",
+   "title": "max_features=20000",
+   "note": "(1,2), 20 000 pazīmes",
+   "features": 20000,
+   "val_acc": 0.8958,
+   "val_f1": 0.8965243296921549,
+   "test_acc": 0.8908,
+   "test_f1": 0.8912610531347088,
+   "seconds": 23.0,
+   "tuned": false
+  },
+  {
+   "id": "E3c",
+   "title": "max_features=50000",
+   "note": "(1,2), 50 000 pazīmes",
+   "features": 50000,
+   "val_acc": 0.8958,
+   "val_f1": 0.8966064695376067,
+   "test_acc": 0.89036,
+   "test_f1": 0.8908185620394343,
+   "seconds": 23.3,
+   "tuned": false
+  },
+  {
+   "id": "E4",
+   "title": "min_df=3",
+   "note": "(1,2), bez vārdiem, kas ir mazāk nekā 3 atsauksmēs",
+   "features": 221617,
+   "val_acc": 0.8954,
+   "val_f1": 0.8962095653899583,
+   "test_acc": 0.88628,
+   "test_f1": 0.8869357725193876,
+   "seconds": 44.3,
+   "tuned": false
+  },
+  {
+   "id": "E5",
+   "title": "stop_words=english",
+   "note": "(1,2), bez stop-vārdiem (arī bez “not”)",
+   "features": 1469081,
+   "val_acc": 0.8824,
+   "val_f1": 0.8843885174990169,
+   "test_acc": 0.87048,
+   "test_f1": 0.8708931419457735,
+   "seconds": 35.3,
+   "tuned": false
+  },
+  {
+   "id": "E6",
+   "title": "Naive Bayes",
+   "note": "(1,2), MultinomialNB",
+   "features": 1292705,
+   "val_acc": 0.8836,
+   "val_f1": 0.8806398687448729,
+   "test_acc": 0.86452,
+   "test_f1": 0.8580052823544209,
+   "seconds": 25.4,
+   "tuned": false
+  },
+  {
+   "id": "E7",
+   "title": "LinearSVC",
+   "note": "(1,2), LinearSVC",
+   "features": 1292705,
+   "val_acc": 0.9054,
+   "val_f1": 0.9060948977566011,
+   "test_acc": 0.8994,
+   "test_f1": 0.8997248913520195,
+   "seconds": 27.0,
+   "tuned": false
+  },
+  {
+   "id": "E8",
+   "title": "Pielāgots LogReg",
+   "note": "(1,2), sublinear_tf, min_df=2, C=30",
+   "features": 365659,
+   "val_acc": 0.9094,
+   "val_f1": 0.909922449791211,
+   "test_acc": 0.90364,
+   "test_f1": 0.9035898667307,
+   "seconds": 25.0,
+   "tuned": true
+  }
+ ],
+ "c_table": [
+  {
+   "C": 1.0,
+   "val_acc": 0.8974
+  },
+  {
+   "C": 3.0,
+   "val_acc": 0.9048
+  },
+  {
+   "C": 10.0,
+   "val_acc": 0.9088
+  },
+  {
+   "C": 30.0,
+   "val_acc": 0.9094
+  },
+  {
+   "C": 100.0,
+   "val_acc": 0.9084
+  }
+ ],
+ "best_id": "E8",
+ "final": {
+  "test_acc": 0.9064,
+  "test_f1": 0.9063700384122919,
+  "features": 436587
+ }
+}

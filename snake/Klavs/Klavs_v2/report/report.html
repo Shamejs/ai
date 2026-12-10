@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="lv"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Klāvs V2 — Snake Q-learning</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#20242a}
+h1,h2{color:#17365d} img{max-width:100%;height:auto} table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccd2da;padding:.45rem;text-align:right} th:first-child,td:first-child{text-align:left}
+th{background:#eef2f7} .result{padding:1rem;background:#eef5ee;font-weight:700}
+</style><body>
+<h1>Klāvs V2 — mācīšanās rezultāti</h1>
+<p>Tabulārs Q-learning; apmācība tikai karte_1, karte_2 un karte_3.
+Modelis izvēlēts validācijas sēklās 200–219. Gala turnīrs izmanto atsevišķās
+sēklas 42–61, 20 spēles katrā no četrām kartēm.</p>
+<p class="result">V2: 26.30 āboli vidēji visās kartēs.
+Žans: 38.73. V2 vēl atpaliek no Žana par 12.43 āboliem.</p>
+<h2>Apmācības līkne</h2><img src="learning_curve.png" alt="Treniņa rezultāti">
+<h2>Oficiālā turnīra salīdzinājums</h2>
+<table><thead><tr><th>Karte</th><th>Žans</th><th>Klāvs V1</th><th>Nejaušais</th><th>Klāvs V2</th></tr></thead><tbody><tr><th>karte_1</th><td>46.50</td><td>11.80</td><td>0.00</td><td>34.00</td></tr><tr><th>karte_2</th><td>46.50</td><td>11.80</td><td>0.00</td><td>31.25</td></tr><tr><th>karte_3</th><td>46.50</td><td>11.80</td><td>0.00</td><td>19.15</td></tr><tr><th>karte_klavs</th><td>46.50</td><td>11.80</td><td>0.00</td><td>20.80</td></tr><tr><th>Visu karšu vidēji</th><td>38.73</td><td>14.88</td><td>0.05</td><td>26.30</td></tr></tbody></table>
+<img src="tournament.png" alt="Turnīra vidējie rezultāti">
+<h2>Validācijas kontrolpunkti</h2>
+<table><thead><tr><th>Treniņa epizodes</th><th>Vidējais kursa kartēs</th></tr></thead>
+<tbody><tr><td>4,000</td><td>19.82</td></tr><tr><td>8,000</td><td>18.08</td></tr><tr><td>12,000</td><td>18.48</td></tr><tr><td>16,000</td><td>22.88</td></tr><tr><td>20,000</td><td>29.82</td></tr></tbody></table>
+<h2>Bojāejas iemesli un vietas</h2><img src="death_causes.png" alt="Bojāejas iemesli">
+<img src="death_heatmaps.png" alt="Bojāejas vietu siltumkartes">
+<p>Precīzie spēļu dati: <a href="../results.json">results.json</a>.</p>
+</body></html>
