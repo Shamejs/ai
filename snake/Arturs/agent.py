@@ -8,7 +8,7 @@ import json
 
 from snake_env import ACTIONS, DIRECTIONS, View, basic_features, is_deadly
 
-AGENT_NAME: str = "Q-learning: uzlabots"
+AGENT_NAME: str = "Artūra uzlabotais"
 TABLE_PATH = Path(__file__).with_name("q_table.json")
 
 
