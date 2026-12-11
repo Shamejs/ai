@@ -10,14 +10,14 @@ Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Ance](#ance) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
-| [Artūrs Krauklis](#artūrs-krauklis) | X | 0,6 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,2** |
-| [Karlis](#kārlis) | X | 0,7 | 0,5 | 1,0 | – | – | 0,9 | **3,1** |
-| [Klāvs Barons-Kaupa](#klāvs-barons-kaupa) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
-| [Undine Stafecka](#undīne-stafecka) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,8 | 0,8 | **5,5** |
-| [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
-| [Zane Goldmane](#zane-goldmane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
-| [Žans Sulojevs](#žans-sulojevs) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
+| [Artūrs](#artūrs) | X | 0,6 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,2** |
+| [Kārlis](#kārlis) | X | 0,7 | 0,9 | 1,0 | 0,8 | – | 0,9 | **4,3** |
+| [Klāvs](#klāvs) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
 | [Ņikita](https://github.com/nikadon54-pixel/ai) | – | – | – | – | – | – | – | – |
+| [Undīne](#undīne) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,6** |
+| [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
+| [Zane](#zane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
+| [Žans](#žans) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
 
@@ -151,7 +151,7 @@ Jautājumi:
 Čūska: `report/learning_curve.svg` ir 4,4 MB un `report/results.json` 2 MB. Līknei pietiek ar slīdošo vidējo vai
 PNG attēlu, un `results.json` var glabāt bez katras epizodes rezultāta.
 
-### Artūrs Krauklis
+### Artūrs
 
 **Labirints: 0,6**
 
@@ -270,6 +270,21 @@ Jautājumi:
 3. Kāpēc likme ir ierobežota līdz 5 vienībām (50)?
 4. Kāpēc `bot.py` ielādē citu failu caur `importlib`, nevis ar parastu `import`?
 
+**IMDB: 0,8**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): Konsolē un GUI ar pārliecību un vārdu svariem, bet visām 3 kļūdām viens un tas pats kodā ierakstīts teikums („Modelis balstās uz leksiskajiem svariem un nevar pilnībā uztvert sarkasma, ironijas …”).
+- I5 Palaižams, bez datiem, atskaite (−0,1): Palaižams no nulles (75 s), dati nav repozitorijā, bet atskaites nav: README apraksta tikai lietotnes atvēršanu, rezultātu un secinājumu nav.
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos?
+2. Izvēlies vienu no 3 kļūdām un paskaidro, kāpēc modelis kļūdījās. Vai tiešām iemesls ir sarkasms?
+3. Kāpēc bigrammas uzlaboja rezultātu?
+4. Ko rāda precizitāte pēc atsauksmes garuma?
+5. Kā `top_error_evidence` aprēķina katra vārda ieguldījumu?
+
 **Čūska: 0,9**
 
 Atņemts:
@@ -286,21 +301,19 @@ Jautājumi:
 4. Kāpēc E3 (papildu pazīmes) bija daudz sliktāks par E1?
 5. Kas notiek, ja ε visu laiku ir 0?
 
-**Tic-Tac-Toe: 0,5**
+**Tic-Tac-Toe: 0,9**
 
 Atņemts:
 
-- T1 Struktūra, imports (−0,1): `bot.py` → `TicTacToe5.py`, kas importā ielādē pasniedzēja testa botu `tic-tac-toe/Test4/bot.py` un aizstāj ar to `get_move` un visas Swap2 funkcijas. Turnīrā spēlē testa bots, nevis paša kods.
-- T2 Legāls gājiens, `board` nemainās (−0,1): Skat. T1.
-- T3 Swap2 formāti (−0,1): Skat. T1.
-- T4 Laiks (−0,1): Skat. T1. Paša dzinējs (bez Test4) domā līdz 0,82 s, lielākais 0,95 s.
-- T5 Spēlējams (−0,1): Skat. T1.
+- T4 Laiks (−0,1): Lielākais 0,90 s; 136 no 260 izsaukumiem virs 0,5 s (budžets 0,82 s). Limits 1 s, bet rezerve maza.
+
+Pārbaudē ar testa botiem: zaudē Test2 un Test3, ar Test1 1 : 1.
 
 Jautājumi:
 
-1. Ko dara `_load_strong_engine()` faila beigās? Kurš bots tad spēlē turnīrā?
-2. Kā strādā tavs `_negamax` un kāpēc tam vajag `deadline`?
-3. Kāpēc tavs bots domā 0,82 s, ja limits ir 1 s? Kas notiek ar lēnāku datoru?
+1. Kā strādā tavs `_negamax` un kāpēc tam vajag `deadline`?
+2. Kāpēc tavs bots domā 0,82 s, ja limits ir 1 s? Kas notiek ar lēnāku datoru?
+3. Kāpēc tavs bots zaudē Test2, kas skatās tikai vienu gājienu uz priekšu?
 4. Kā `_line_window_score` novērtē rūtiņu?
 5. Kā `swap2_respond` izvēlas, ko darīt?
 
@@ -308,7 +321,7 @@ Jautājumi:
 
 Game of Life: fails `Game of life Kārlis.py` ir mapes `game-of-life/` saknē, nevis savā mapē `game-of-life/Karlis/`.
 
-### Klāvs Barons-Kaupa
+### Klāvs
 
 **Labirints: 0,9**
 
@@ -395,7 +408,7 @@ Jautājumi:
 4. Kāpēc Q tabula nederētu, ja stāvoklis būtu viss laukums?
 5. Kuru versiju (v1 vai v2) atstāsi, un ar ko tās atšķiras?
 
-### Undīne Stafecka
+### Undīne
 
 **Labirints: 1,0**
 
@@ -445,12 +458,11 @@ Jautājumi:
 4. Kā tava lietotne apvieno modeļa varbūtību ar konteksta signāliem? Vai tas vēl ir mašīnmācīšanās rezultāts?
 5. Kāpēc Naive Bayes bija vājāks?
 
-**Ceļa zīmes: 0,8**
+**Ceļa zīmes: 0,9**
 
 Atņemts:
 
 - S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 3 eksperimenti, tests 96,02 %, macro F1 0,944; 3 kļūdas tikai attēlā un tabulā ar vienu vispārīgu teikumu.
-- S5 ≥ 95 %, struktūra (−0,1): ≥ 95 % sasniegts, bet viss ir apakšmapē `signs/Undine/mans_projekts/` (noteikumos `signs/<vārds>/live.py`); liekie `zimes.py` un `app.py` nestrādā (`load_data` meklē nepareizā mapē).
 
 Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda un `report.html`.
 
@@ -460,7 +472,7 @@ Jautājumi:
 2. Kāpēc BatchNorm deva lielāko uzlabojumu?
 3. Paskaidro vienu no 3 pārliecinātākajām kļūdām (60 km/h → 80 km/h).
 4. Kāpēc macro F1 ir zemāks par accuracy?
-5. Kas ir `zimes.py` un `app.py`? Vai tie vēl vajadzīgi?
+5. Kas ir `zimes.py` un `app.py`, un ar ko tie atšķiras no `live.py`?
 
 **Čūska: 0,8**
 
@@ -518,7 +530,7 @@ Jautājumi:
 4. Kāpēc likme ir ne vairāk kā 3 vienības (30)? Ko tas dod salīdzinājumā ar agresīvākiem botiem?
 5. Izskaidro 16 pret 10 novirzi. Kāpēc tā atkarīga no patiesā skaita?
 
-### Zane Goldmane
+### Zane
 
 **Labirints: 1,0**
 
@@ -601,7 +613,7 @@ Jautājumi:
 4. Kāpēc bāzes aģents kartēs ar sienām spēlē sliktāk?
 5. Kāpēc atalgojums par tuvošanos ābolam var arī kaitēt?
 
-### Žans Sulojevs
+### Žans
 
 **Labirints: 1,0**
 

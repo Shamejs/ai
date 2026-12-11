@@ -10,7 +10,7 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
 HERE = Path(__file__).resolve().parent
-SIGNS_DIR = HERE.parents[1]
+SIGNS_DIR = HERE.parents[0]
 sys.path.insert(0, str(SIGNS_DIR))
 
 from load_data import CLASS_NAMES, DATA_DIR, NUM_CLASSES, get_gtsrb_data, split_train_val
