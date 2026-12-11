@@ -1,35 +1,19 @@
 # AI kursa projekti
 
-<<<<<<< HEAD
-Šajā repozitorijā ir četras Python projektu grupas:
-
-1. [Labirinti](#labirinti)
-2. [Tic-Tac-Toe ar Swap2](#tic-tac-toe-ar-swap2)
-3. [Blackjack ar kāršu skaitīšanas botu](#blackjack-ar-kāršu-skaitīšanas-botu)
-4. [Game of Life un Pocket Party](#game-of-life-un-pocket-party)
-=======
 ## Iesniegtie darbi
 
-<<<<<<< HEAD
-Atjaunots 2026-12-10 13:52. **X** — darbs ir iesniegts, **–** — nav iesniegts,
-tukšs lauks — darbs vēl nav uzdots.
-Tabula rāda tikai to, vai darbs ir iesniegts, nevis tā vērtējumu.
-Piezīmēs zem tabulas norādīti arī liekie faili un tas, kas vēl jāizlabo.
->>>>>>> db191a621f0deb15984b99a0354766ecfbcf1b56
-=======
 Atjaunots 2026-12-11. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
 **–** — nav iesniegts, tukšs lauks — darbs vēl nav uzdots. **Kopā** — visu novērtēto darbu punktu summa.
 Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, kas jāizlabo) ir sadaļā
 [Vērtējumi](#vērtējumi) faila beigās.
->>>>>>> 97ed1c6b4bb5345c318df170f8263ab2fb6d5f5f
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Ance](#ance) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
-| [Artūrs Krauklis](#artūrs-krauklis) | X | 0,6 | – | 1,0 | 0,9 | – | 0,8 | **3,3** |
-| [Karlis](#kārlis) | X | 0,7 | – | 1,0 | – | – | 0,9 | **2,6** |
+| [Artūrs Krauklis](#artūrs-krauklis) | X | 0,6 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,2** |
+| [Karlis](#kārlis) | X | 0,7 | 0,5 | 1,0 | – | – | 0,9 | **3,1** |
 | [Klāvs Barons-Kaupa](#klāvs-barons-kaupa) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
-| [Undine Stafecka](#undīne-stafecka) | X | 1,0 | 1,0 | 1,0 | – | – | – | **3,0** |
+| [Undine Stafecka](#undīne-stafecka) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,8 | 0,8 | **5,5** |
 | [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
 | [Zane Goldmane](#zane-goldmane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
 | [Žans Sulojevs](#žans-sulojevs) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
@@ -74,70 +58,8 @@ git log origin/main..HEAD   # lokālie commit, kas nav GitHub
 git clean -nd               # ko izdzēstu git clean (neko nedzēš)
 ```
 
-<<<<<<< HEAD
-Tests:
-
-```powershell
-python -m unittest tic-tac-toe/test_game.py -v
-```
-
-## Blackjack ar kāršu skaitīšanas botu
-
-[`blackjack/Undine/blackjack.py`](blackjack/Undine/blackjack.py) ir Tkinter Blackjack
-spēle ar četrām kavām, kuras sajauc pēc 52 izspēlētām kārtīm. Spēlētājs sāk ar 1000
-žetoniem. Bots spēlē automātiski un turpina arī pēc žetonu iztērēšanas: bilance tiek
-papildināta līdz 1000, tiek sajaukta jauna kava, un uzvaru/zaudējumu statistika
-saglabājas. Gājieni seko ar īsām pauzēm (50 ms starp botu darbībām un 100 ms starp
-partijām). Bots liek 5–25 žetonus atkarībā no Hi-Lo patiesā skaita un precīzi
-aprēķina atlikušās kavas EV ņemšanai, palikšanai un dubultošanai; pāru dalīšanai
-izmanto standarta pamatstratēģiju. Dīlera aizklātā kārts tiek varbūtiski modelēta.
-Kārtis attēlotas ar mastīm un kāršu zīmējumu. Spēlei ir palaišanas fails
-[`Play Blackjack.bat`](game-of-life/zane/Play%20Blackjack.bat).
-
-```powershell
-$env:PYTHONPATH = "blackjack\Undine"
-python blackjack\Undine\blackjack.py
-python -m unittest discover -s game-of-life\zane -p test_blackjack.py -v
-```
-
-## Game of Life un Pocket Party
-
-[`game-of-life/`](game-of-life/) satur vairākas patstāvīgas Conway's Game of Life
-implementācijas, kā arī lokālu 3D ballīšu galda spēli.
-
-**Studentu devums:**
-
-- **Valters** — izveidoja [`valters/gol_ansons.py`](game-of-life/valters/gol_ansons.py),
-  interaktīvu Game of Life versiju ar iestatījumu logu un vizualizāciju.
-- **Anete (Ance)** — izveidoja [`ance/`](game-of-life/ance/) Pygame/Tkinter versiju,
-  centrālo simetriju, krāsu sajaukšanu, zīmējumu saglabāšanu/atvēršanu un testus.
-- **Zane Goldmane** — izveidoja [`zane/`](game-of-life/zane/) Solo un LAN multiplayer
-  versiju, dzēšanu ar atslēgu, serveri/klientu un palaišanas failus.
-- **Undine Stafecka** — izveidoja [`Undine/Life.py`](game-of-life/Undine/Life.py),
-  paplašināmu vizuāli bagātu simuliāciju ar tēmu, animāciju un importēšanu.
-- **GitHub `exploit123321`** — izveidoja [`Pocket Party`](game-of-life/pocket-party/)
-  3D pass-and-play ballīšu spēli ar Python noteikumiem, Three.js skatu, saglabāšanu,
-  mini-spēlēm un testiem.
-- **Eduards Rens** — integrēja Pocket Party projektu, pakalpojuma palaišanu un GitHub Actions
-  testu vidi, kā arī apvienoja atsevišķās Game of Life versijas vienā repozitorijā.
-
-### Pocket Party palaišana
-
-Nepieciešams Python 3.10+ un pārlūks ar WebGL2; papildu pip pakotnes nav vajadzīgas.
-
-```powershell
-cd game-of-life\pocket-party
-python server.py --open
-```
-
-Uz Windows var izmantot [`Play Game.bat`](game-of-life/pocket-party/Play%20Game.bat).
-Detalizētas Pocket Party instrukcijas atrodas [`game-of-life/pocket-party/README.md`](game-of-life/pocket-party/README.md).
-=======
 Ja kaut ko gribi paturēt, pirms aiziešanas no pirmā datora izpildi `git add`, `git commit` un `git push`,
 vai arī noglabā izmaiņas ar `git stash -u` un vēlāk atjauno ar `git stash pop`.
-<<<<<<< HEAD
->>>>>>> db191a621f0deb15984b99a0354766ecfbcf1b56
-=======
 
 <!-- vertejumi:sakums -->
 
@@ -288,6 +210,32 @@ Jautājumi:
 4. Kas notiek, ja ε visu laiku ir 0? Ja 1?
 5. Kāpēc bāzes aģents kartēs ar sienām spēlē sliktāk?
 
+**Tic-Tac-Toe: 1,0**
+
+Jautājumi:
+
+1. Kā `WINDOW_SCORES` novērtē piecu rūtiņu logu? Kāpēc svari aug tik strauji?
+2. Kāpēc tavs bots zaudē Test3 (Iterative Negamax)?
+3. Kas ir `bot_easy.py` un `bot_smart.py`, un kurš no tiem ir turnīrā?
+4. Kā `swap2_propose` izvēlas atklātni?
+5. Ko pārbauda `test_game.py`?
+
+**Ceļa zīmes: 0,9**
+
+Atņemts:
+
+- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 5 eksperimenti, tests 98,61 %, macro F1 0,980, bet 3 kļūdas nav izskaidrotas: tabulā „kļūdas iemesls jāvērtē attēlā”, tikai izmērs un gaišums.
+
+Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda, `report.html` un `results.json`.
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko rāda 6. attēls?
+2. Kāpēc E1 bāzes modelim validācijā tikai 74 %?
+3. Kāpēc augmentācijā nelieto spoguļošanu?
+4. Paskaidro, kāpēc modelis 100 km/h sajauca ar 120 km/h ar 100 % pārliecību.
+5. Ko pārbauda `test_signs.py`?
+
 **Piezīmes**
 
 Game of Life, IMDB un Čūska paņemti no Artūra repozitorija 2026-12-04 bez Pull Request: tie bija mapē
@@ -337,6 +285,24 @@ Jautājumi:
 3. Kāpēc noteikumi aizliedz šādu stratēģiju? Cik ābolu tavs aģents apēd tikai ar Q tabulu?
 4. Kāpēc E3 (papildu pazīmes) bija daudz sliktāks par E1?
 5. Kas notiek, ja ε visu laiku ir 0?
+
+**Tic-Tac-Toe: 0,5**
+
+Atņemts:
+
+- T1 Struktūra, imports (−0,1): `bot.py` → `TicTacToe5.py`, kas importā ielādē pasniedzēja testa botu `tic-tac-toe/Test4/bot.py` un aizstāj ar to `get_move` un visas Swap2 funkcijas. Turnīrā spēlē testa bots, nevis paša kods.
+- T2 Legāls gājiens, `board` nemainās (−0,1): Skat. T1.
+- T3 Swap2 formāti (−0,1): Skat. T1.
+- T4 Laiks (−0,1): Skat. T1. Paša dzinējs (bez Test4) domā līdz 0,82 s, lielākais 0,95 s.
+- T5 Spēlējams (−0,1): Skat. T1.
+
+Jautājumi:
+
+1. Ko dara `_load_strong_engine()` faila beigās? Kurš bots tad spēlē turnīrā?
+2. Kā strādā tavs `_negamax` un kāpēc tam vajag `deadline`?
+3. Kāpēc tavs bots domā 0,82 s, ja limits ir 1 s? Kas notiek ar lēnāku datoru?
+4. Kā `_line_window_score` novērtē rūtiņu?
+5. Kā `swap2_respond` izvēlas, ko darīt?
 
 **Piezīmes**
 
@@ -464,6 +430,54 @@ Jautājumi:
 3. Bots skatās tikai vienu gājienu uz priekšu. Kāds pretinieka gājiens to pieķer?
 4. Kad `swap2_respond` izvēlas `PLACE_TWO`? Vai pēc 2 `X` un 1 `O` tas vispār var notikt?
 5. Kā tavs GUI atdala spēles loģiku no bota lēmumiem?
+
+**IMDB: 0,9**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): `interactive` un GUI ar varbūtību strādā, bet 3 pārliecinātākās kļūdas tikai parādītas (`top_errors.html`), nav izskaidrotas.
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos?
+2. Izvēlies vienu no 3 kļūdām un paskaidro, kāpēc modelis kļūdījās.
+3. Kāpēc stop-vārdu izmešana nedeva uzlabojumu?
+4. Kā tava lietotne apvieno modeļa varbūtību ar konteksta signāliem? Vai tas vēl ir mašīnmācīšanās rezultāts?
+5. Kāpēc Naive Bayes bija vājāks?
+
+**Ceļa zīmes: 0,8**
+
+Atņemts:
+
+- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 3 eksperimenti, tests 96,02 %, macro F1 0,944; 3 kļūdas tikai attēlā un tabulā ar vienu vispārīgu teikumu.
+- S5 ≥ 95 %, struktūra (−0,1): ≥ 95 % sasniegts, bet viss ir apakšmapē `signs/Undine/mans_projekts/` (noteikumos `signs/<vārds>/live.py`); liekie `zimes.py` un `app.py` nestrādā (`load_data` meklē nepareizā mapē).
+
+Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda un `report.html`.
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko rāda *feature maps*?
+2. Kāpēc BatchNorm deva lielāko uzlabojumu?
+3. Paskaidro vienu no 3 pārliecinātākajām kļūdām (60 km/h → 80 km/h).
+4. Kāpēc macro F1 ir zemāks par accuracy?
+5. Kas ir `zimes.py` un `app.py`? Vai tie vēl vajadzīgi?
+
+**Čūska: 0,8**
+
+Atņemts:
+
+- C4 Uzlabojumi, nejaušais, pārnese (−0,1): Nav nejaušā aģenta mērījuma, 3 uzlabojumu salīdzinājuma, savas kartes un pārneses.
+- C5 `report.html` ar 5 atskaitēm (−0,1): Atskaitē 3 sadaļas (apmācības gaitas vēsture nav saglabāta, novērtējums pa kartēm, metode), nevis 5 atskaites.
+
+Kopīgais `snake/tournament.py` (20 spēles × 4 kartes): 6,1 vidēji, 9. vieta no 10 (kopā ar testa aģentiem). 1 laika pārsniegums.
+
+Jautājumi:
+
+1. Ko nozīmē katrs loceklis Q atjaunošanas formulā?
+2. Kāpēc tavai Q tabulai ir 218 tūkstoši stāvokļu? Kā tas ietekmē mācīšanos?
+3. Kāpēc aģents labi spēlē tikai `karte_3`?
+4. Cik ābolu apēd nejaušais aģents, un kā tu to izmērītu?
+5. Ko dara `LOOP_PENALTY`?
 
 **Piezīmes**
 
@@ -724,4 +738,3 @@ Pocket Party (PR #6) no repozitorija ir izņemta.
 | C5 | `report/report.html` ar 5 atskaitēm (līkne, pirms/pēc, salīdzinājums, nāves iemesli, siltumkarte) | 0,1 |
 
 <!-- vertejumi:beigas -->
->>>>>>> 97ed1c6b4bb5345c318df170f8263ab2fb6d5f5f
