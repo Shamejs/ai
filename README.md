@@ -25,14 +25,14 @@ Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, 
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Ance](https://github.com/Babushka007/ai) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
-| [Artūrs Krauklis](https://github.com/Krauklitis349-cloud/ai) | X | 0,6 | – | 1,0 | 0,9 | – | 0,8 | **3,3** |
-| [Karlis](https://github.com/Shamejs/ai) | X | 0,7 | – | 1,0 | – | – | 0,9 | **2,6** |
-| [Klāvs Barons-Kaupa](https://github.com/Klaavs451/ai) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
-| [Undine Stafecka](https://github.com/undinestafecka1/ai) | X | 1,0 | 1,0 | 1,0 | – | – | – | **3,0** |
-| [Valters](https://github.com/valt3rs/MI_kurss) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
-| [Zane Goldmane](https://github.com/littlezany/ai) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
-| [Žans Sulojevs](https://github.com/exploit123321/ai) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
+| [Ance](#ance) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
+| [Artūrs Krauklis](#artūrs-krauklis) | X | 0,6 | – | 1,0 | 0,9 | – | 0,8 | **3,3** |
+| [Karlis](#kārlis) | X | 0,7 | – | 1,0 | – | – | 0,9 | **2,6** |
+| [Klāvs Barons-Kaupa](#klāvs-barons-kaupa) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
+| [Undine Stafecka](#undīne-stafecka) | X | 1,0 | 1,0 | 1,0 | – | – | – | **3,0** |
+| [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
+| [Zane Goldmane](#zane-goldmane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
+| [Žans Sulojevs](#žans-sulojevs) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
 | [Ņikita](https://github.com/nikadon54-pixel/ai) | – | – | – | – | – | – | – | – |
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
