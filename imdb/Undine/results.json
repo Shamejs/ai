@@ -1,0 +1,106 @@
+{
+  "seed": 42,
+  "train_count": 25000,
+  "test_count": 25000,
+  "experiments": [
+    {
+      "name": "Baseline",
+      "accuracy": 0.8882,
+      "f1": 0.8894601542416453,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "max_features": 20000,
+        "min_df": 2
+      },
+      "C": 1.0
+    },
+    {
+      "name": "Bigrams",
+      "accuracy": 0.8956,
+      "f1": 0.8963051251489869,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 20000,
+        "min_df": 2
+      },
+      "C": 1.0
+    },
+    {
+      "name": "Retie vārdi",
+      "accuracy": 0.885,
+      "f1": 0.8861611562066918,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 5000,
+        "min_df": 3
+      },
+      "C": 1.0
+    },
+    {
+      "name": "English stopwords",
+      "accuracy": 0.8936,
+      "f1": 0.8954813359528487,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 20000,
+        "min_df": 2,
+        "stop_words": "english"
+      },
+      "C": 1.0
+    },
+    {
+      "name": "Tuned Logistic",
+      "accuracy": 0.9068,
+      "f1": 0.9073558648111332,
+      "classifier": "logreg",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 50000,
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "C": 4.0
+    },
+    {
+      "name": "Naive Bayes",
+      "accuracy": 0.8802,
+      "f1": 0.8788675429726996,
+      "classifier": "nb",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 50000,
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "C": 1.0
+    }
+  ],
+  "best": "Tuned Logistic",
+  "test": {
+    "accuracy": 0.9036,
+    "f1": 0.9036616565398146,
+    "roc_auc": 0.9658693312
+  }
+}
