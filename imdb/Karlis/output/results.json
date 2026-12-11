@@ -1,0 +1,174 @@
+{
+  "seed": 42,
+  "train_count": 25000,
+  "test_count": 25000,
+  "experiments": [
+    {
+      "name": "Baseline",
+      "accuracy": 0.8876,
+      "f1": 0.8888449367088608
+    },
+    {
+      "name": "+ Bigrammas",
+      "accuracy": 0.8956,
+      "f1": 0.8963463065925338
+    },
+    {
+      "name": "50k pazimes",
+      "accuracy": 0.8962,
+      "f1": 0.897003373685255
+    },
+    {
+      "name": "Stopwords",
+      "accuracy": 0.8936,
+      "f1": 0.8954402515723271
+    },
+    {
+      "name": "Naive Bayes",
+      "accuracy": 0.872,
+      "f1": 0.8725099601593626
+    },
+    {
+      "name": "Tuned model",
+      "accuracy": 0.8998,
+      "f1": 0.9004965243296922
+    }
+  ],
+  "final": {
+    "accuracy": 0.8998,
+    "f1": 0.9001474867461234,
+    "features": 50000,
+    "classifier": "LogisticRegression"
+  },
+  "top_errors": [
+    {
+      "rank": 1,
+      "index": 6245,
+      "actual": 0,
+      "predicted": 1,
+      "confidence": 0.9728725848748855,
+      "evidence": [
+        {
+          "feature": "wonderful",
+          "weight": 0.2425574923172845
+        },
+        {
+          "feature": "love",
+          "weight": 0.13635362517421049
+        },
+        {
+          "feature": "no",
+          "weight": -0.12845085869723386
+        },
+        {
+          "feature": "powerful",
+          "weight": 0.12283912237683414
+        },
+        {
+          "feature": "also",
+          "weight": 0.10733023171330011
+        },
+        {
+          "feature": "enjoyable",
+          "weight": 0.09507016144388723
+        },
+        {
+          "feature": "it is",
+          "weight": 0.09277286384190231
+        },
+        {
+          "feature": "performances",
+          "weight": 0.08853672740815782
+        }
+      ],
+      "fragment": "mickey rourke hunts diane lane in elmore leonard's killshot it is not like mickey rourke ever really disappeared. he has had a steady string of appearances before he burst back on the scene. he was memorable in: domino, sin city, man on fire, once upon a time in mexico, and get carter. but in his powerful dramatic performance in the wrestler (2008), we see a full blown presentation of the character only hinted at in get carter. whenever we get to know him, rourke remains a cool, but sleazy, musc",
+      "explanation": "Modelis balstās uz leksiskajiem svariem un nevar pilnībā uztvert sarkasma, ironijas, savā galīgā viedoklī pretrunīgu kontekstu."
+    },
+    {
+      "rank": 2,
+      "index": 4118,
+      "actual": 0,
+      "predicted": 1,
+      "confidence": 0.9685555245396565,
+      "evidence": [
+        {
+          "feature": "great",
+          "weight": 0.39566408120562596
+        },
+        {
+          "feature": "the best",
+          "weight": 0.2877748206683911
+        },
+        {
+          "feature": "is great",
+          "weight": 0.2773167263488628
+        },
+        {
+          "feature": "definitely",
+          "weight": 0.2381218344325897
+        },
+        {
+          "feature": "best",
+          "weight": 0.23787926914345828
+        },
+        {
+          "feature": "masterpiece",
+          "weight": 0.20499441996536538
+        },
+        {
+          "feature": "one of",
+          "weight": 0.18831844061030162
+        },
+        {
+          "feature": "well done",
+          "weight": 0.17402430954119108
+        }
+      ],
+      "fragment": "this is definitely one of the best kung fu movies in the history of cinema. the screenplay is really well done (which is not often the case for this type of movies) and you can see that chuck (in one of his first role)is a great actor. the final fight with the sherif deputy in the bullring is a masterpiece!",
+      "explanation": "Modelis balstās uz leksiskajiem svariem un nevar pilnībā uztvert sarkasma, ironijas, savā galīgā viedoklī pretrunīgu kontekstu."
+    },
+    {
+      "rank": 3,
+      "index": 3553,
+      "actual": 0,
+      "predicted": 1,
+      "confidence": 0.9552945374234527,
+      "evidence": [
+        {
+          "feature": "great",
+          "weight": 0.3720408616591442
+        },
+        {
+          "feature": "the best",
+          "weight": 0.2705931554844196
+        },
+        {
+          "feature": "world",
+          "weight": 0.2386451799080133
+        },
+        {
+          "feature": "best",
+          "weight": 0.2236766299162394
+        },
+        {
+          "feature": "classic",
+          "weight": 0.1748467652897447
+        },
+        {
+          "feature": "true",
+          "weight": 0.1727450127557051
+        },
+        {
+          "feature": "still",
+          "weight": 0.16332743818466328
+        },
+        {
+          "feature": "shows",
+          "weight": 0.16188145692000067
+        }
+      ],
+      "fragment": "this film has the language, the style and the attitude down ... plus greats rides from occy (a world champ) and the great jerry lopez. john philbin as turtle has the surf pidgin down, and the surfing scenes are still the best ever. a true classic that can be seen many times. nia peeples is a babe, and laird hamilton shows the early stuff that has made him the world's number one extreme surfer.",
+      "explanation": "Modelis balstās uz leksiskajiem svariem un nevar pilnībā uztvert sarkasma, ironijas, savā galīgā viedoklī pretrunīgu kontekstu."
+    }
+  ]
+}
