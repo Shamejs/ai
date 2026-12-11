@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>GTSRB ceļa zīmju atpazīšana — atskaite</title>
+<style>
+body{font:16px/1.55 Segoe UI,Arial,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1rem;color:#20242a}
+img{display:block;max-width:100%;height:auto;margin:1rem auto}section{padding:1rem 0;border-top:1px solid #ddd}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ccc;padding:.4rem;text-align:left}
+a{color:#1769aa}.metric{font-size:1.15rem;font-weight:600}
+</style></head><body>
+<h1>Ceļa zīmju atpazīšana ar CNN (GTSRB)</h1>
+<p class="metric">Testa accuracy: 96.02% · macro F1: 0.9436 (12630 attēli)</p>
+<p>Modelis ir konvolūciju tīkls, kas trenēts no nulles. Treniņa un validācijas kopas dalītas pa zīmju fotografēšanas sērijām ar seed=42. Testa kopa izmantota tikai gala novērtējumam.</p>
+<h2>Satura rādītājs</h2>
+<ol>
+<li><a href="#fig1">1. att. Klašu piemēri</a></li>
+<li><a href="#fig2">2. att. Klašu lielums</a></li>
+<li><a href="#fig3">3. att. Treniņa līknes</a></li>
+<li><a href="#fig4">4. att. Eksperimentu salīdzinājums</a></li>
+<li><a href="#fig5">5. att. Testa minējumu režģis</a></li>
+<li><a href="#fig6">6. att. Kļūdu matrica</a></li>
+<li><a href="#fig7">7. att. Filtru redze</a></li>
+<li><a href="#fig8">8. att. Pārliecinātākās kļūdas</a></li>
+</ol>
+
+<section id="fig1"><h2>1. att. Klašu piemēri</h2><img src="class_examples.png" alt="Klašu piemēri"><p>Katrā klasē parādīti trīs dažādi treniņa attēli; vienas zīmes izskats mainās apgaismojuma un leņķa dēļ.</p></section>
+<section id="fig2"><h2>2. att. Klašu lielums</h2><img src="class_sizes.png" alt="Klašu lielums"><p>Treniņa klašu skaits ir nevienmērīgs, tādēļ accuracy jāpapildina ar macro F1.</p></section>
+<section id="fig3"><h2>3. att. Treniņa līknes</h2><img src="training_curves.png" alt="Treniņa līknes"><p>Treniņa un validācijas loss/accuracy salīdzinājums parāda pārākā treniņa un pārmācīšanās tendences.</p></section>
+<section id="fig4"><h2>4. att. Eksperimentu salīdzinājums</h2><img src="experiments.png" alt="Eksperimentu salīdzinājums"><table><tr><th>ID</th><th>Variants</th><th>Validācijas accuracy</th></tr><tr><td>E1</td><td>Bāzes CNN</td><td>89.53%</td></tr><tr><td>E2</td><td>+ BatchNorm</td><td>95.36%</td></tr><tr><td>E3</td><td>+ Dropout</td><td>96.74%</td></tr></table><p>Eksperimenti salīdzināti pēc validācijas precizitātes; testa kopa netika izmantota modeļa izvēlei.</p></section>
+<section id="fig5"><h2>5. att. Testa minējumu režģis</h2><img src="test_predictions.png" alt="Testa minējumu režģis"><p>Zaļš rāmis — pareizs minējums, sarkans — kļūda. Režģī izvēlētas zīmes ar dažādu apgaismojumu un izskatu.</p></section>
+<section id="fig6"><h2>6. att. Kļūdu matrica</h2><img src="confusion_matrix.png" alt="Kļūdu matrica"><table><tr><th>Īstā klase</th><th>Minētā klase</th><th>Skaits</th></tr><tr><td>100 km/h</td><td>120 km/h</td><td>62</td></tr><tr><td>Gājēji</td><td>Citas briesmas</td><td>22</td></tr><tr><td>100 km/h</td><td>80 km/h</td><td>21</td></tr><tr><td>30 km/h</td><td>70 km/h</td><td>20</td></tr><tr><td>Bīstami pagriezieni</td><td>Krustojums ar mazāk svarīgu ceļu</td><td>19</td></tr></table><p>Matricas pozīcijas ārpus diagonāles rāda biežāk jauktās “dvīņu zīmes”.</p></section>
+<section id="fig7"><h2>7. att. Filtru redze</h2><img src="feature_maps.png" alt="Filtru redze"><p>Pirmā konvolūcijas slāņa filtri reaģē uz zīmes malām, krāsu pārejām un kontrastiem.</p></section>
+<section id="fig8"><h2>8. att. Pārliecinātākās kļūdas</h2><img src="confident_errors.png" alt="Pārliecinātākās kļūdas"><table><tr><th>Īstā klase</th><th>Minējums</th><th>Uzticība</th></tr><tr><td>60 km/h</td><td>80 km/h</td><td>100.0%</td></tr><tr><td>30 km/h</td><td>70 km/h</td><td>100.0%</td></tr><tr><td>30 km/h</td><td>70 km/h</td><td>100.0%</td></tr></table><p>Softmax pārliecība nav pareizības garantija; kļūdas bieži saistītas ar tumšu attēlu, izplūdumu vai līdzīgām zīmēm.</p></section>
+</body></html>

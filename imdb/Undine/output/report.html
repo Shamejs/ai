@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Undines IMDB report</title>
+<style>body{font-family:Arial;margin:24px;background:#f5f7fa}.cards{display:flex;gap:12px}.card{background:white;padding:16px;border-radius:8px;box-shadow:0 2px 6px #ccc}table{border-collapse:collapse;background:white}td,th{border:1px solid #ddd;padding:8px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}img{width:100%;border:1px solid #ddd}</style></head><body>
+<h1>IMDB sentimenta klasifikators</h1><p>0 = negatīva | 1 = pozitīva</p>
+<div class='cards'><div class='card'>Labākais modelis<br><b>Tuned Logistic</b></div><div class='card'>Accuracy<br><b>90.36%</b></div><div class='card'>F1<br><b>90.37%</b></div><div class='card'>ROC-AUC<br><b>0.9659</b></div></div>
+<h2>Eksperimenti</h2><table><tr><th>Eksperiments</th><th>Accuracy</th><th>F1</th></tr><tr><td>Baseline</td><td>88.8200%</td><td>88.9460%</td></tr><tr><td>Bigrams</td><td>89.5600%</td><td>89.6305%</td></tr><tr><td>Retie vārdi</td><td>88.5000%</td><td>88.6161%</td></tr><tr><td>English stopwords</td><td>89.3600%</td><td>89.5481%</td></tr><tr><td>Tuned Logistic</td><td>90.6800%</td><td>90.7356%</td></tr><tr><td>Naive Bayes</td><td>88.0200%</td><td>87.8868%</td></tr></table>
+<h2>Grafiki</h2><div class='gallery'><img src='experiments.png'><img src='confusion_matrix.png'><img src='feature_importance.png'><img src='confidence.png'><img src='diagnostics.png'></div>
+<p><a href='top_errors.html'>Trīs pārliecinātākās kļūdas</a></p></body></html>

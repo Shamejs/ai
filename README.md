@@ -10,10 +10,10 @@ Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Ance](#ance) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
-| [Artūrs Krauklis](#artūrs-krauklis) | X | 0,6 | – | 1,0 | 0,9 | – | 0,8 | **3,3** |
-| [Karlis](#kārlis) | X | 0,7 | – | 1,0 | – | – | 0,9 | **2,6** |
+| [Artūrs Krauklis](#artūrs-krauklis) | X | 0,6 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,2** |
+| [Karlis](#kārlis) | X | 0,7 | 0,5 | 1,0 | – | – | 0,9 | **3,1** |
 | [Klāvs Barons-Kaupa](#klāvs-barons-kaupa) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
-| [Undine Stafecka](#undīne-stafecka) | X | 1,0 | 1,0 | 1,0 | – | – | – | **3,0** |
+| [Undine Stafecka](#undīne-stafecka) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,8 | 0,8 | **5,5** |
 | [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
 | [Zane Goldmane](#zane-goldmane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
 | [Žans Sulojevs](#žans-sulojevs) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
@@ -210,6 +210,32 @@ Jautājumi:
 4. Kas notiek, ja ε visu laiku ir 0? Ja 1?
 5. Kāpēc bāzes aģents kartēs ar sienām spēlē sliktāk?
 
+**Tic-Tac-Toe: 1,0**
+
+Jautājumi:
+
+1. Kā `WINDOW_SCORES` novērtē piecu rūtiņu logu? Kāpēc svari aug tik strauji?
+2. Kāpēc tavs bots zaudē Test3 (Iterative Negamax)?
+3. Kas ir `bot_easy.py` un `bot_smart.py`, un kurš no tiem ir turnīrā?
+4. Kā `swap2_propose` izvēlas atklātni?
+5. Ko pārbauda `test_game.py`?
+
+**Ceļa zīmes: 0,9**
+
+Atņemts:
+
+- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 5 eksperimenti, tests 98,61 %, macro F1 0,980, bet 3 kļūdas nav izskaidrotas: tabulā „kļūdas iemesls jāvērtē attēlā”, tikai izmērs un gaišums.
+
+Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda, `report.html` un `results.json`.
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko rāda 6. attēls?
+2. Kāpēc E1 bāzes modelim validācijā tikai 74 %?
+3. Kāpēc augmentācijā nelieto spoguļošanu?
+4. Paskaidro, kāpēc modelis 100 km/h sajauca ar 120 km/h ar 100 % pārliecību.
+5. Ko pārbauda `test_signs.py`?
+
 **Piezīmes**
 
 Game of Life, IMDB un Čūska paņemti no Artūra repozitorija 2026-12-04 bez Pull Request: tie bija mapē
@@ -259,6 +285,24 @@ Jautājumi:
 3. Kāpēc noteikumi aizliedz šādu stratēģiju? Cik ābolu tavs aģents apēd tikai ar Q tabulu?
 4. Kāpēc E3 (papildu pazīmes) bija daudz sliktāks par E1?
 5. Kas notiek, ja ε visu laiku ir 0?
+
+**Tic-Tac-Toe: 0,5**
+
+Atņemts:
+
+- T1 Struktūra, imports (−0,1): `bot.py` → `TicTacToe5.py`, kas importā ielādē pasniedzēja testa botu `tic-tac-toe/Test4/bot.py` un aizstāj ar to `get_move` un visas Swap2 funkcijas. Turnīrā spēlē testa bots, nevis paša kods.
+- T2 Legāls gājiens, `board` nemainās (−0,1): Skat. T1.
+- T3 Swap2 formāti (−0,1): Skat. T1.
+- T4 Laiks (−0,1): Skat. T1. Paša dzinējs (bez Test4) domā līdz 0,82 s, lielākais 0,95 s.
+- T5 Spēlējams (−0,1): Skat. T1.
+
+Jautājumi:
+
+1. Ko dara `_load_strong_engine()` faila beigās? Kurš bots tad spēlē turnīrā?
+2. Kā strādā tavs `_negamax` un kāpēc tam vajag `deadline`?
+3. Kāpēc tavs bots domā 0,82 s, ja limits ir 1 s? Kas notiek ar lēnāku datoru?
+4. Kā `_line_window_score` novērtē rūtiņu?
+5. Kā `swap2_respond` izvēlas, ko darīt?
 
 **Piezīmes**
 
@@ -386,6 +430,54 @@ Jautājumi:
 3. Bots skatās tikai vienu gājienu uz priekšu. Kāds pretinieka gājiens to pieķer?
 4. Kad `swap2_respond` izvēlas `PLACE_TWO`? Vai pēc 2 `X` un 1 `O` tas vispār var notikt?
 5. Kā tavs GUI atdala spēles loģiku no bota lēmumiem?
+
+**IMDB: 0,9**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): `interactive` un GUI ar varbūtību strādā, bet 3 pārliecinātākās kļūdas tikai parādītas (`top_errors.html`), nav izskaidrotas.
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos?
+2. Izvēlies vienu no 3 kļūdām un paskaidro, kāpēc modelis kļūdījās.
+3. Kāpēc stop-vārdu izmešana nedeva uzlabojumu?
+4. Kā tava lietotne apvieno modeļa varbūtību ar konteksta signāliem? Vai tas vēl ir mašīnmācīšanās rezultāts?
+5. Kāpēc Naive Bayes bija vājāks?
+
+**Ceļa zīmes: 0,8**
+
+Atņemts:
+
+- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 3 eksperimenti, tests 96,02 %, macro F1 0,944; 3 kļūdas tikai attēlā un tabulā ar vienu vispārīgu teikumu.
+- S5 ≥ 95 %, struktūra (−0,1): ≥ 95 % sasniegts, bet viss ir apakšmapē `signs/Undine/mans_projekts/` (noteikumos `signs/<vārds>/live.py`); liekie `zimes.py` un `app.py` nestrādā (`load_data` meklē nepareizā mapē).
+
+Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda un `report.html`.
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko rāda *feature maps*?
+2. Kāpēc BatchNorm deva lielāko uzlabojumu?
+3. Paskaidro vienu no 3 pārliecinātākajām kļūdām (60 km/h → 80 km/h).
+4. Kāpēc macro F1 ir zemāks par accuracy?
+5. Kas ir `zimes.py` un `app.py`? Vai tie vēl vajadzīgi?
+
+**Čūska: 0,8**
+
+Atņemts:
+
+- C4 Uzlabojumi, nejaušais, pārnese (−0,1): Nav nejaušā aģenta mērījuma, 3 uzlabojumu salīdzinājuma, savas kartes un pārneses.
+- C5 `report.html` ar 5 atskaitēm (−0,1): Atskaitē 3 sadaļas (apmācības gaitas vēsture nav saglabāta, novērtējums pa kartēm, metode), nevis 5 atskaites.
+
+Kopīgais `snake/tournament.py` (20 spēles × 4 kartes): 6,1 vidēji, 9. vieta no 10 (kopā ar testa aģentiem). 1 laika pārsniegums.
+
+Jautājumi:
+
+1. Ko nozīmē katrs loceklis Q atjaunošanas formulā?
+2. Kāpēc tavai Q tabulai ir 218 tūkstoši stāvokļu? Kā tas ietekmē mācīšanos?
+3. Kāpēc aģents labi spēlē tikai `karte_3`?
+4. Cik ābolu apēd nejaušais aģents, un kā tu to izmērītu?
+5. Ko dara `LOOP_PENALTY`?
 
 **Piezīmes**
 
