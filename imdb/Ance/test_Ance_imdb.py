@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 
-MODULE_PATH = Path(__file__).parent / "Ance" / "results" / "Ance_imdb.py"
+MODULE_PATH = Path(__file__).parent / "Ance_imdb.py"
 SPEC = importlib.util.spec_from_file_location("ance_imdb", MODULE_PATH)
 ance_imdb = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(ance_imdb)
@@ -77,6 +77,22 @@ class ImdbModelTests(unittest.TestCase):
         self.assertEqual(metrics["precision"], 2 / 3)
         self.assertEqual(metrics["recall"], 1.0)
         self.assertIn("roc_auc", metrics)
+
+    def test_error_cues_have_explanations(self):
+        examples = [
+            ("not good at all", "nolieguma vārdi"),
+            ("although the ending was nice", "pretstatījuma vārdi"),
+            ("yeah right, wonderful", "iespējama ironija vai sarkasms"),
+            (
+                "an ordinary film",
+                "jāpārbauda plašāks konteksts un atzīmes atbilstība",
+            ),
+        ]
+        for text, expected_cue in examples:
+            with self.subTest(cue=expected_cue):
+                cues = ance_imdb.review_error_cues(text)
+                self.assertIn(expected_cue, cues)
+                self.assertTrue(ance_imdb.explain_review_error_cues(cues))
 
 
 if __name__ == "__main__":

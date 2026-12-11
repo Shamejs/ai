@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ances Q-learning čūskas atskaite</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:1120px;margin:2rem auto;padding:0 1.2rem;background:#f7f8f2;color:#26331e}
+h1,h2{line-height:1.2} section{margin:2.6rem 0} img{max-width:100%;height:auto;border:1px solid #c1d08d;background:#f3f6e8}
+figure{display:inline-block;vertical-align:top;margin:1rem 1rem 1rem 0;max-width:47%}figcaption{font-size:.9rem}
+table{border-collapse:collapse}td,th{border:1px solid #c1d08d;padding:.45rem .7rem;text-align:left}th{background:#e5ebd6}
+.note{background:#eaf0dc;padding:.8rem 1rem;border-left:4px solid #6a994e}
+</style>
+</head>
+<body>
+<h1>Ances čūska: Q-learning</h1>
+<p>Treniņā lietotas sēklas, sākot no 1000, bet novērtēšanā — turnīra sēklas 42–61 (20 spēles katrā kartē).
+Neapmeklētam stāvoklim darbības vērtības tiek pārnestas no līdzīgu, apmācītu stāvokļu vidējām Q-vērtībām.
+90 000 epizožu kontrolpunkta un galīgās tabulas Q-vērtības apvieno attiecībā 30/70.
+Politika izvēlas darbības no Q-tabulas; aģentā nav BFS/A* vai ar roku rakstīta ābola ķeršanas maršruta.</p>
+<p class="note">karte ir Ances paštaisītā pārneses karte: tā netika izmantota nevienā treniņa eksperimentā.</p>
+<section><h2>1. Mācīšanās līkne</h2><img src="learning_curve.svg" alt="Mācīšanās līkne">
+<p>Blāvās līnijas rāda ābolus katrā spēlē, bet košās — 50 spēļu slīdošo vidējo. Pēdējo 50 apmācības spēļu vidējais: Bāzes Q — 3.76; Uzlabotas pazīmes — 8.86; Vairāku karšu Q — 17.76. Vairāku karšu eksperiments pret bāzi uzrādīja augstāku vidējo apmācības rezultātu.</p></section>
+<section><h2>2. Pirms un pēc</h2><figure><img src="snapshot_10.svg" alt="Čūska pēc 10 spēlēm"><figcaption>Q-tabulas mantkārīgā demonstrācijas spēle pēc 10 apmācības epizodēm.</figcaption></figure><figure><img src="snapshot_100.svg" alt="Čūska pēc 100 spēlēm"><figcaption>Q-tabulas mantkārīgā demonstrācijas spēle pēc 100 apmācības epizodēm.</figcaption></figure><figure><img src="snapshot_1000.svg" alt="Čūska pēc 1000 spēlēm"><figcaption>Q-tabulas mantkārīgā demonstrācijas spēle pēc 1000 apmācības epizodēm.</figcaption></figure>
+<p>Greedy demonstrāciju rezultāti: 10 spēles — 1 āboli, 100 spēles — 0 āboli, 1000 spēles — 6 āboli. Tās ir atsevišķas spēles, tāpēc salīdzināmas kā ilustrācija, nevis stabila vidējā metrika.</p></section>
+<section><h2>3. Nejaušā, bāzes un labākā aģenta salīdzinājums</h2><img src="comparison.svg" alt="Aģentu salīdzinājums">
+<p>Katrā kartē katrs aģents spēlē 20 spēles ar vienādām sēklām. Labākais Q sasniedza 25.06 ābolus vidēji, salīdzinot ar bāzes Q 6.52. Labākais Q pārspēja bāzi kartēs: karte_1, karte_2, karte_3, karte_klavs, karte. Ances karte mēra pārnesi uz neredzētu karti.</p>
+<table><thead><tr><th>Aģents</th><th>Karte</th><th>Vidēji āboli</th><th>Uzvaras</th><th>Visu karšu vidējais</th></tr></thead><tbody><tr><td>Nejaušais</td><td>karte_1</td><td>0.00</td><td>0</td><td>0.03</td></tr><tr><td>Nejaušais</td><td>karte_2</td><td>0.00</td><td>0</td><td>0.03</td></tr><tr><td>Nejaušais</td><td>karte_3</td><td>0.05</td><td>0</td><td>0.03</td></tr><tr><td>Nejaušais</td><td>karte_klavs</td><td>0.10</td><td>0</td><td>0.03</td></tr><tr><td>Nejaušais</td><td>karte</td><td>0.00</td><td>0</td><td>0.03</td></tr><tr><td>Bāzes Q</td><td>karte_1</td><td>16.05</td><td>0</td><td>6.52</td></tr><tr><td>Bāzes Q</td><td>karte_2</td><td>5.50</td><td>0</td><td>6.52</td></tr><tr><td>Bāzes Q</td><td>karte_3</td><td>2.25</td><td>0</td><td>6.52</td></tr><tr><td>Bāzes Q</td><td>karte_klavs</td><td>6.00</td><td>0</td><td>6.52</td></tr><tr><td>Bāzes Q</td><td>karte</td><td>2.80</td><td>0</td><td>6.52</td></tr><tr><td>Labākais Q</td><td>karte_1</td><td>29.45</td><td>0</td><td>25.06</td></tr><tr><td>Labākais Q</td><td>karte_2</td><td>23.75</td><td>0</td><td>25.06</td></tr><tr><td>Labākais Q</td><td>karte_3</td><td>21.35</td><td>0</td><td>25.06</td></tr><tr><td>Labākais Q</td><td>karte_klavs</td><td>25.90</td><td>0</td><td>25.06</td></tr><tr><td>Labākais Q</td><td>karte</td><td>24.85</td><td>0</td><td>25.06</td></tr></tbody></table></section>
+<section><h2>4. Labākā aģenta nāves iemesli</h2><img src="death_reasons.svg" alt="Nāves iemesli pa kartēm">
+<p>Stabiņi apkopo nāves iemeslus 20 novērtēšanas spēlēs katrā kartē; uzvara, aizpildot laukumu, nav nāve. Kopā biežākais nāves iemesls bija “Ķermenis” (91 gadījumi). karte_1: Siena/mala 1, Ķermenis 19, Riņķošana 0; karte_2: Siena/mala 4, Ķermenis 16, Riņķošana 0; karte_3: Siena/mala 1, Ķermenis 18, Riņķošana 1; karte_klavs: Siena/mala 1, Ķermenis 19, Riņķošana 0; karte: Siena/mala 1, Ķermenis 19, Riņķošana 0.</p></section>
+<section><h2>5. Nāves siltumkartes</h2><figure><img src="heatmap_karte_1.svg" alt="karte_1 nāves siltumkarte"><figcaption>karte_1: skaitlis un krāsas intensitāte rāda nāves gadījumus šūnā.</figcaption></figure><figure><img src="heatmap_karte_2.svg" alt="karte_2 nāves siltumkarte"><figcaption>karte_2: skaitlis un krāsas intensitāte rāda nāves gadījumus šūnā.</figcaption></figure><figure><img src="heatmap_karte_3.svg" alt="karte_3 nāves siltumkarte"><figcaption>karte_3: skaitlis un krāsas intensitāte rāda nāves gadījumus šūnā.</figcaption></figure><figure><img src="heatmap_karte_klavs.svg" alt="karte_klavs nāves siltumkarte"><figcaption>karte_klavs: skaitlis un krāsas intensitāte rāda nāves gadījumus šūnā.</figcaption></figure><figure><img src="heatmap_karte.svg" alt="karte nāves siltumkarte"><figcaption>karte: skaitlis un krāsas intensitāte rāda nāves gadījumus šūnā.</figcaption></figure>
+<p>Tumšās šūnas ir sienas, bet siltāka krāsa nozīmē biežāku nāves vietu. Biežākie nāves punkti: karte_1 — šūna (10, 5) ar 1 nāvēm; karte_2 — šūna (7, 13) ar 1 nāvēm; karte_3 — šūna (3, 9) ar 2 nāvēm; karte_klavs — šūna (4, 7) ar 2 nāvēm; karte — šūna (9, 5) ar 2 nāvēm.</p></section>
+<section><h2>Eksperimentu iestatījumi</h2><ul>
+<li><b>Bāzes Q</b>: 1000 spēles, pazīmes=basic, kartes=karte_1, α=0.2, γ=0.9, ε=0.2→0.2 (nemainīgs), shaped reward=False.</li><li><b>Uzlabotas pazīmes</b>: 3000 spēles, pazīmes=enhanced, kartes=karte_1, α=0.12, γ=0.95, ε=1.0→0.02 (1950 epizožu lineāra samazināšana), shaped reward=False.</li><li><b>Vairāku karšu Q</b>: 180000 spēles, pazīmes=enhanced, kartes=karte_1, karte_2, karte_3, karte_klavs, α=0.1, γ=0.9, ε=1.0→0.01 (58500 epizožu lineāra samazināšana), shaped reward=False.</li>
+</ul><p>Pilnie rezultāti un eksperimentu dati ir pievienoti <code>results.json</code>.</p></section>
+</body>
+</html>
