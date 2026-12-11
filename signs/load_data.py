@@ -156,12 +156,56 @@ def _write_csv(rows, expected, target):
     part.replace(target)
 
 
-def download():
-    """Sagatavo datu kopu diskā, ja tās vēl nav."""
+def _local_data_ready():
+    """Pārbauda, vai CSV un attēlu faili ir pilnībā saglabāti diskā."""
+    if not TRAIN_CSV.exists() or not TEST_CSV.exists():
+        return False
+    try:
+        train_df = pd.read_csv(TRAIN_CSV)
+        test_df = pd.read_csv(TEST_CSV)
+        if len(train_df) != TRAIN_COUNT or len(test_df) != TEST_COUNT:
+            return False
+        paths = pd.concat((train_df["Path"], test_df["Path"]), ignore_index=True)
+        return bool(paths.map(lambda path: (DATA_DIR / path).is_file()).all())
+    except (FileNotFoundError, pd.errors.EmptyDataError, pd.errors.ParserError):
+        return False
+
+
+def download(allow_download=True):
+    """Sagotavo lokālo datu kopu; pilnīgā kešatmiņā tīkls netiek izmantots."""
+    if _local_data_ready():
+        print(f"Dati jau ir lokāli: {DATA_DIR}")
+        return
+    if not allow_download:
+        raise RuntimeError(
+            f"Lokālā GTSRB datu kopa nav pilnīga: {DATA_DIR}. "
+            "Vispirms palaid `python signs/load_data.py` ar interneta pieslēgumu."
+        )
     if TRAIN_CSV.exists() and TEST_CSV.exists():
         return
     zips = DATA_DIR / "_zip"
     zips.mkdir(parents=True, exist_ok=True)
+
+    if TRAIN_CSV.exists():
+        try:
+            train_df = pd.read_csv(TRAIN_CSV)
+            train_ready = (len(train_df) == TRAIN_COUNT and
+                           train_df["Path"].map(lambda path: (DATA_DIR / path).is_file()).all())
+        except (pd.errors.EmptyDataError, pd.errors.ParserError):
+            train_ready = False
+        if not train_ready:
+            TRAIN_CSV.unlink(missing_ok=True)
+
+    if TEST_CSV.exists():
+        try:
+            test_df = pd.read_csv(TEST_CSV)
+            test_ready = (len(test_df) == TEST_COUNT and
+                          test_df["Path"].map(lambda path: (DATA_DIR / path).is_file()).all())
+        except (pd.errors.EmptyDataError, pd.errors.ParserError):
+            test_ready = False
+        if not test_ready:
+            TEST_CSV.unlink(missing_ok=True)
+
     if not TRAIN_CSV.exists():
         archive = _download(TRAIN_ZIP, zips)
         print("Izpako treniņa attēlus ...")
@@ -174,9 +218,12 @@ def download():
     print(f"Dati saglabāti: {DATA_DIR}")
 
 
-def get_gtsrb_data():
-    """Atgriež (train_df, test_df). Attēls atrodas DATA_DIR / Path."""
-    download()
+def get_gtsrb_data(allow_download=True):
+    """Atgriež (train_df, test_df). Attēls atrodas DATA_DIR / Path.
+
+    `allow_download=False` aizliedz tīkla lejupielādi un izmanto tikai lokālos failus.
+    """
+    download(allow_download=allow_download)
     return pd.read_csv(TRAIN_CSV), pd.read_csv(TEST_CSV)
 
 

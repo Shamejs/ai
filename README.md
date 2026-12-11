@@ -1,11 +1,27 @@
 # AI kursa projekti
 
+<<<<<<< HEAD
+Šajā repozitorijā ir četras Python projektu grupas:
+
+1. [Labirinti](#labirinti)
+2. [Tic-Tac-Toe ar Swap2](#tic-tac-toe-ar-swap2)
+3. [Blackjack ar kāršu skaitīšanas botu](#blackjack-ar-kāršu-skaitīšanas-botu)
+4. [Game of Life un Pocket Party](#game-of-life-un-pocket-party)
+=======
 ## Iesniegtie darbi
 
+<<<<<<< HEAD
+Atjaunots 2026-12-10 13:52. **X** — darbs ir iesniegts, **–** — nav iesniegts,
+tukšs lauks — darbs vēl nav uzdots.
+Tabula rāda tikai to, vai darbs ir iesniegts, nevis tā vērtējumu.
+Piezīmēs zem tabulas norādīti arī liekie faili un tas, kas vēl jāizlabo.
+>>>>>>> db191a621f0deb15984b99a0354766ecfbcf1b56
+=======
 Atjaunots 2026-12-11. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
 **–** — nav iesniegts, tukšs lauks — darbs vēl nav uzdots. **Kopā** — visu novērtēto darbu punktu summa.
 Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, kas jāizlabo) ir sadaļā
 [Vērtējumi](#vērtējumi) faila beigās.
+>>>>>>> 97ed1c6b4bb5345c318df170f8263ab2fb6d5f5f
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -58,8 +74,70 @@ git log origin/main..HEAD   # lokālie commit, kas nav GitHub
 git clean -nd               # ko izdzēstu git clean (neko nedzēš)
 ```
 
+<<<<<<< HEAD
+Tests:
+
+```powershell
+python -m unittest tic-tac-toe/test_game.py -v
+```
+
+## Blackjack ar kāršu skaitīšanas botu
+
+[`blackjack/Undine/blackjack.py`](blackjack/Undine/blackjack.py) ir Tkinter Blackjack
+spēle ar četrām kavām, kuras sajauc pēc 52 izspēlētām kārtīm. Spēlētājs sāk ar 1000
+žetoniem. Bots spēlē automātiski un turpina arī pēc žetonu iztērēšanas: bilance tiek
+papildināta līdz 1000, tiek sajaukta jauna kava, un uzvaru/zaudējumu statistika
+saglabājas. Gājieni seko ar īsām pauzēm (50 ms starp botu darbībām un 100 ms starp
+partijām). Bots liek 5–25 žetonus atkarībā no Hi-Lo patiesā skaita un precīzi
+aprēķina atlikušās kavas EV ņemšanai, palikšanai un dubultošanai; pāru dalīšanai
+izmanto standarta pamatstratēģiju. Dīlera aizklātā kārts tiek varbūtiski modelēta.
+Kārtis attēlotas ar mastīm un kāršu zīmējumu. Spēlei ir palaišanas fails
+[`Play Blackjack.bat`](game-of-life/zane/Play%20Blackjack.bat).
+
+```powershell
+$env:PYTHONPATH = "blackjack\Undine"
+python blackjack\Undine\blackjack.py
+python -m unittest discover -s game-of-life\zane -p test_blackjack.py -v
+```
+
+## Game of Life un Pocket Party
+
+[`game-of-life/`](game-of-life/) satur vairākas patstāvīgas Conway's Game of Life
+implementācijas, kā arī lokālu 3D ballīšu galda spēli.
+
+**Studentu devums:**
+
+- **Valters** — izveidoja [`valters/gol_ansons.py`](game-of-life/valters/gol_ansons.py),
+  interaktīvu Game of Life versiju ar iestatījumu logu un vizualizāciju.
+- **Anete (Ance)** — izveidoja [`ance/`](game-of-life/ance/) Pygame/Tkinter versiju,
+  centrālo simetriju, krāsu sajaukšanu, zīmējumu saglabāšanu/atvēršanu un testus.
+- **Zane Goldmane** — izveidoja [`zane/`](game-of-life/zane/) Solo un LAN multiplayer
+  versiju, dzēšanu ar atslēgu, serveri/klientu un palaišanas failus.
+- **Undine Stafecka** — izveidoja [`Undine/Life.py`](game-of-life/Undine/Life.py),
+  paplašināmu vizuāli bagātu simuliāciju ar tēmu, animāciju un importēšanu.
+- **GitHub `exploit123321`** — izveidoja [`Pocket Party`](game-of-life/pocket-party/)
+  3D pass-and-play ballīšu spēli ar Python noteikumiem, Three.js skatu, saglabāšanu,
+  mini-spēlēm un testiem.
+- **Eduards Rens** — integrēja Pocket Party projektu, pakalpojuma palaišanu un GitHub Actions
+  testu vidi, kā arī apvienoja atsevišķās Game of Life versijas vienā repozitorijā.
+
+### Pocket Party palaišana
+
+Nepieciešams Python 3.10+ un pārlūks ar WebGL2; papildu pip pakotnes nav vajadzīgas.
+
+```powershell
+cd game-of-life\pocket-party
+python server.py --open
+```
+
+Uz Windows var izmantot [`Play Game.bat`](game-of-life/pocket-party/Play%20Game.bat).
+Detalizētas Pocket Party instrukcijas atrodas [`game-of-life/pocket-party/README.md`](game-of-life/pocket-party/README.md).
+=======
 Ja kaut ko gribi paturēt, pirms aiziešanas no pirmā datora izpildi `git add`, `git commit` un `git push`,
 vai arī noglabā izmaiņas ar `git stash -u` un vēlāk atjauno ar `git stash pop`.
+<<<<<<< HEAD
+>>>>>>> db191a621f0deb15984b99a0354766ecfbcf1b56
+=======
 
 <!-- vertejumi:sakums -->
 
@@ -646,3 +724,4 @@ Pocket Party (PR #6) no repozitorija ir izņemta.
 | C5 | `report/report.html` ar 5 atskaitēm (līkne, pirms/pēc, salīdzinājums, nāves iemesli, siltumkarte) | 0,1 |
 
 <!-- vertejumi:beigas -->
+>>>>>>> 97ed1c6b4bb5345c318df170f8263ab2fb6d5f5f
