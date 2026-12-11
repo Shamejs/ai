@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 
-from signs.Undine.mans_projekts_signs import (
+from mans_projekts_signs import (
     CLASS_NAMES, GTSRBCNN, HISTORY_PATH, NUM_CLASSES, REPORT_DIR, WEIGHTS_PATH,
     get_device, get_gtsrb_data, load_image, load_images, predict,
 )

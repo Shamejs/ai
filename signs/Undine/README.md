@@ -17,13 +17,13 @@ python signs/load_data.py
 
 ```powershell
 # Grafiskā tiešraides demonstrācija
-python signs/Undine/mans_projekts/live.py
+python signs/Undine/live.py
 
 # Pilni eksperimenti un gala modeļa saglabāšana
-python signs/Undine/mans_projekts/train.py
+python signs/Undine/train.py
 
 # Testa novērtējums un pilnās HTML atskaites izveide
-python signs/Undine/mans_projekts/evaluate.py
+python signs/Undine/evaluate.py
 ```
 
 Atskaite satur klasēs piemērus, klašu izplatījumu, treniņa līknes, eksperimentu salīdzinājumu, testa minējumu režģi, kļūdu matricu, pirmā Conv2D slāņa filtrus un trīs pārliecinātākās kļūdas.

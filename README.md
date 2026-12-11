@@ -11,9 +11,9 @@ Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, 
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Ance](#ance) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
 | [Artūrs Krauklis](#artūrs-krauklis) | X | 0,6 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,2** |
-| [Karlis](#kārlis) | X | 0,7 | 0,5 | 1,0 | – | – | 0,9 | **3,1** |
+| [Karlis](#kārlis) | X | 0,7 | 0,9 | 1,0 | – | – | 0,9 | **3,5** |
 | [Klāvs Barons-Kaupa](#klāvs-barons-kaupa) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
-| [Undine Stafecka](#undīne-stafecka) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,8 | 0,8 | **5,5** |
+| [Undine Stafecka](#undīne-stafecka) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,6** |
 | [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
 | [Zane Goldmane](#zane-goldmane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
 | [Žans Sulojevs](#žans-sulojevs) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
@@ -286,21 +286,19 @@ Jautājumi:
 4. Kāpēc E3 (papildu pazīmes) bija daudz sliktāks par E1?
 5. Kas notiek, ja ε visu laiku ir 0?
 
-**Tic-Tac-Toe: 0,5**
+**Tic-Tac-Toe: 0,9**
 
 Atņemts:
 
-- T1 Struktūra, imports (−0,1): `bot.py` → `TicTacToe5.py`, kas importā ielādē pasniedzēja testa botu `tic-tac-toe/Test4/bot.py` un aizstāj ar to `get_move` un visas Swap2 funkcijas. Turnīrā spēlē testa bots, nevis paša kods.
-- T2 Legāls gājiens, `board` nemainās (−0,1): Skat. T1.
-- T3 Swap2 formāti (−0,1): Skat. T1.
-- T4 Laiks (−0,1): Skat. T1. Paša dzinējs (bez Test4) domā līdz 0,82 s, lielākais 0,95 s.
-- T5 Spēlējams (−0,1): Skat. T1.
+- T4 Laiks (−0,1): Lielākais 0,90 s; 136 no 260 izsaukumiem virs 0,5 s (budžets 0,82 s). Limits 1 s, bet rezerve maza.
+
+Pārbaudē ar testa botiem: zaudē Test2 un Test3, ar Test1 1 : 1.
 
 Jautājumi:
 
-1. Ko dara `_load_strong_engine()` faila beigās? Kurš bots tad spēlē turnīrā?
-2. Kā strādā tavs `_negamax` un kāpēc tam vajag `deadline`?
-3. Kāpēc tavs bots domā 0,82 s, ja limits ir 1 s? Kas notiek ar lēnāku datoru?
+1. Kā strādā tavs `_negamax` un kāpēc tam vajag `deadline`?
+2. Kāpēc tavs bots domā 0,82 s, ja limits ir 1 s? Kas notiek ar lēnāku datoru?
+3. Kāpēc tavs bots zaudē Test2, kas skatās tikai vienu gājienu uz priekšu?
 4. Kā `_line_window_score` novērtē rūtiņu?
 5. Kā `swap2_respond` izvēlas, ko darīt?
 
@@ -445,12 +443,11 @@ Jautājumi:
 4. Kā tava lietotne apvieno modeļa varbūtību ar konteksta signāliem? Vai tas vēl ir mašīnmācīšanās rezultāts?
 5. Kāpēc Naive Bayes bija vājāks?
 
-**Ceļa zīmes: 0,8**
+**Ceļa zīmes: 0,9**
 
 Atņemts:
 
 - S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 3 eksperimenti, tests 96,02 %, macro F1 0,944; 3 kļūdas tikai attēlā un tabulā ar vienu vispārīgu teikumu.
-- S5 ≥ 95 %, struktūra (−0,1): ≥ 95 % sasniegts, bet viss ir apakšmapē `signs/Undine/mans_projekts/` (noteikumos `signs/<vārds>/live.py`); liekie `zimes.py` un `app.py` nestrādā (`load_data` meklē nepareizā mapē).
 
 Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda un `report.html`.
 
@@ -460,7 +457,7 @@ Jautājumi:
 2. Kāpēc BatchNorm deva lielāko uzlabojumu?
 3. Paskaidro vienu no 3 pārliecinātākajām kļūdām (60 km/h → 80 km/h).
 4. Kāpēc macro F1 ir zemāks par accuracy?
-5. Kas ir `zimes.py` un `app.py`? Vai tie vēl vajadzīgi?
+5. Kas ir `zimes.py` un `app.py`, un ar ko tie atšķiras no `live.py`?
 
 **Čūska: 0,8**
 

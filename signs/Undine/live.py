@@ -17,7 +17,7 @@ def worker(events, stop):
         import torch
         from PIL import Image, ImageTk
 
-        from signs.Undine.mans_projekts_signs import (
+        from mans_projekts_signs import (
             CLASS_NAMES, SEED, channel_stats, get_device, get_gtsrb_data,
             load_images, predict, split_train_val, train_model,
         )
