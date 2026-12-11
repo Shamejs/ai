@@ -11,6 +11,12 @@ from snake_env import ACTIONS, SEED, SnakeEnv, map_names
 GAMES_PER_MAP = 20
 MAX_STEPS = 5000
 MOVE_LIMIT = 0.05  # sekundes vienam gājienam
+EXTRA_MAPS = ("karte_4", "karte_5")  # pieejamas spēlei un treniņam, bet turnīrā netiek izmantotas
+
+
+def tournament_maps():
+    """Turnīra kartes: visas `maps/` kartes, izņemot EXTRA_MAPS."""
+    return [name for name in map_names() if name not in EXTRA_MAPS]
 
 
 def agent_paths():
@@ -61,7 +67,7 @@ def print_row(name, means, total, width):
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")  # vecāka konsole var nemācēt ā, ē, ķ
-    maps, table = map_names(), []
+    maps, table = tournament_maps(), []
     width = max(10, max(len(m) for m in maps) + 2)
     header = f"{'Aģents':<24}" + "".join(f"{m:>{width}}" for m in maps) + f"{'Vidēji':>{width}}"
     agents = load_agents()

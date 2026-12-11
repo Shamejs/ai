@@ -5,7 +5,7 @@ kamēr čūskas iet pa vienādu ceļu. Labajā pusē tabula ar ābolu skaitu pā
 
 Režīmi:
   * Viena spēle — izvēlētā karte un seed;
-  * Turnīrs — tieši tās pašas spēles kā tournament.py: visas kartes no maps/, katrā seed 42–61.
+  * Turnīrs — tieši tās pašas spēles kā tournament.py: kartes no maps/ (bez karte_4, karte_5), katrā seed 42–61.
     Beigās tabula ar vidējo ābolu skaitu katrā kartē, tāpat kā tournament.py izdrukā.
 
 Taustiņi: atstarpe — sākt/pauze, → — uzreiz līdz spēles beigām, ↑/↓ — ātrums.
@@ -17,6 +17,7 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
+from tournament import tournament_maps
 from singleplayer import (APPLE, BG, FLOOR, FRAME_MS, GAMES_PER_MAP, GOLD, GOOD, MUTED, PANEL, SEED, TEXT,
                           Game, apply_style, draw_floor, draw_snake, find_agents, map_names, map_options, mix, reason_color)
 
@@ -66,7 +67,7 @@ class Race:
         root.title("Čūsku sacensības")
         root.configure(bg=BG)
         self.maps = map_options()
-        self.tournament_maps = map_names()
+        self.tournament_maps = tournament_maps()
         agents = find_agents()
         if not agents:
             raise SystemExit("Nav atrasts neviens aģents (snake/<mape>/agent.py)")
