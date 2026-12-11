@@ -1,0 +1,64 @@
+{
+  "test_count": 12630,
+  "accuracy": 0.9860649247822645,
+  "macro_f1": 0.9795412440163723,
+  "best_validation_accuracy": 0.9819923639297485,
+  "best_epoch": 15,
+  "device": "cpu",
+  "top_confusions": [
+    {
+      "count": 20,
+      "truth": "Bīstami pagriezieni",
+      "prediction": "Krustojums ar mazāk svarīgu ceļu"
+    },
+    {
+      "count": 11,
+      "truth": "60 km/h",
+      "prediction": "80 km/h"
+    },
+    {
+      "count": 9,
+      "truth": "Galvenais ceļš",
+      "prediction": "Dodiet ceļu"
+    },
+    {
+      "count": 8,
+      "truth": "Sniegs / apledojums",
+      "prediction": "Bīstams pagrieziens pa labi"
+    },
+    {
+      "count": 8,
+      "truth": "Gājēji",
+      "prediction": "Slidens ceļš"
+    }
+  ],
+  "high_confidence_errors": [
+    {
+      "path": "Test/10398.png",
+      "truth_id": 21,
+      "truth": "Bīstami pagriezieni",
+      "prediction_id": 11,
+      "prediction": "Krustojums ar mazāk svarīgu ceļu",
+      "confidence": 0.9999172687530518,
+      "description": "oriģinālais izmērs 181×181 px; vizuāli līdzīga klase; kļūdas iemesls jāvērtē attēlā"
+    },
+    {
+      "path": "Test/07330.png",
+      "truth_id": 7,
+      "truth": "100 km/h",
+      "prediction_id": 8,
+      "prediction": "120 km/h",
+      "confidence": 0.9998044371604919,
+      "description": "oriģinālais izmērs 39×40 px; vizuāli līdzīga klase; kļūdas iemesls jāvērtē attēlā"
+    },
+    {
+      "path": "Test/02494.png",
+      "truth_id": 2,
+      "truth": "50 km/h",
+      "prediction_id": 1,
+      "prediction": "30 km/h",
+      "confidence": 0.9994296431541443,
+      "description": "oriģinālais izmērs 42×48 px; attēls ir tumšs; kontrasts ir zems"
+    }
+  ]
+}
