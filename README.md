@@ -2,14 +2,14 @@
 
 ## Iesniegtie darbi
 
-Atjaunots 2026-12-10. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
+Atjaunots 2026-12-11. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
 **–** — nav iesniegts, tukšs lauks — darbs vēl nav uzdots. **Kopā** — visu novērtēto darbu punktu summa.
 Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, kas jāizlabo) ir sadaļā
 [Vērtējumi](#vērtējumi) faila beigās.
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Ance](https://github.com/Babushka007/ai) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | – | **4,9** |
+| [Ance](https://github.com/Babushka007/ai) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
 | [Artūrs Krauklis](https://github.com/Krauklitis349-cloud/ai) | X | 0,6 | – | 1,0 | 0,9 | – | 0,8 | **3,3** |
 | [Karlis](https://github.com/Shamejs/ai) | X | 0,7 | – | 1,0 | – | – | 0,9 | **2,6** |
 | [Klāvs Barons-Kaupa](https://github.com/Klaavs451/ai) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
@@ -131,6 +131,25 @@ Jautājumi:
 3. Kāpēc `Roi` izgriešana palīdz?
 4. Kā tavs kods nosaka, ka attēls ir „tumšs” vai „izplūdis”? Vai tas tiešām ir kļūdas iemesls?
 5. Kāpēc spoguļošanu neizmanto?
+
+**Čūska: 1,0**
+
+Kopīgais `snake/tournament.py` (20 spēles × 4 kartes): 25,1 vidēji (5. vieta no 9). Kļūdu un laika pārsniegumu
+nav. Testi (9) iziet. `live.py` atveras un sāk treniņu. `train.py` nav atkārtots (180 000 epizožu).
+
+Jautājumi:
+
+1. Ko nozīmē katrs loceklis Q atjaunošanas formulā?
+2. Tava pazīme „šūna jau apmeklēta” izmanto atmiņu. Kāpēc stāvoklis vairs nav tikai pašreizējais laukums, un ko tas
+   dod?
+3. Ko dara vidējās Q vērtības neredzētam stāvoklim (14 un 12 pazīmes)? Kad tas var kaitēt?
+4. Kāpēc gala aģents apvieno divas tabulas 30/70? Kā izvēlējies svaru?
+5. 91 no 100 nāvēm ir ķermenis. Kāpēc tavas pazīmes to neredz laikus?
+
+**Piezīmes**
+
+Čūska: `report/learning_curve.svg` ir 4,4 MB un `report/results.json` 2 MB. Līknei pietiek ar slīdošo vidējo vai
+PNG attēlu, un `results.json` var glabāt bez katras epizodes rezultāta.
 
 ### Artūrs Krauklis
 

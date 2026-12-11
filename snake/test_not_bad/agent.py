@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eduards_core import FEATURES, Q_PATH, QAgent  # noqa: E402
 
-AGENT_NAME = "Eduards (test_not_bad)"
+AGENT_NAME = "Test not so bad"
 _agent = QAgent.load(Q_PATH)
 _features = FEATURES[_agent.features][0]
 
