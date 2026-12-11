@@ -1,8 +1,6 @@
 """Taktiskais 15x15 five-in-a-row bots ar Swap2 atklatni."""
 
 import time
-import importlib.util
-from pathlib import Path
 
 BOT_NAME: str = "Karla TicTacToe5"
 
@@ -395,24 +393,3 @@ def swap2_final_choice(board):
     x_score = _position_score(board, X)
     o_score = _position_score(board, O)
     return X if x_score >= o_score else O
-
-
-def _load_strong_engine():
-    engine_path = Path(__file__).resolve().parent.parent / "Test4" / "bot.py"
-    if not engine_path.is_file():
-        return None
-    try:
-        spec = importlib.util.spec_from_file_location("_karlis_strong_engine", engine_path)
-        engine = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(engine)
-        return engine
-    except Exception:
-        return None
-
-
-_strong_engine = _load_strong_engine()
-if _strong_engine is not None:
-    get_move = _strong_engine.get_move
-    swap2_propose = _strong_engine.swap2_propose
-    swap2_respond = _strong_engine.swap2_respond
-    swap2_final_choice = _strong_engine.swap2_final_choice
