@@ -26,6 +26,15 @@ jobs:
           set -euo pipefail
           for pr in $(gh pr list --repo "$REPO" --state open --json number,isDraft \
                         --jq '.[] | select(.isDraft | not) | .number'); do
+            # First-time contributors are never merged automatically: the teacher reviews and merges
+            # their first PR by hand. After that GitHub counts them as CONTRIBUTOR.
+            assoc=$(gh api "repos/$REPO/pulls/$pr" --jq .author_association)
+            case "$assoc" in
+              FIRST_TIME_CONTRIBUTOR|FIRST_TIMER|NONE)
+                echo "PR #$pr: author is $assoc (first-time contributor), skipping"
+                continue ;;
+            esac
+
             # GitHub computes mergeability lazily; poll until it is known.
             state=UNKNOWN
             for i in $(seq 1 10); do

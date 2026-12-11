@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8"><title>Čūska, kas mācās — atskaite</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:1040px;margin:30px auto;padding:0 16px;color:#222;line-height:1.5}
+h1{margin-bottom:4px} .sub{color:#666}
+table{border-collapse:collapse;margin:12px 0;font-size:14px} td,th{border:1px solid #ccc;padding:4px 10px;text-align:right}
+td:nth-child(2),th:nth-child(2){text-align:left}
+figure{margin:18px 0} img{max-width:100%} figcaption{color:#555;font-size:14px}
+.gifs{display:flex;gap:16px} .gifs figure{margin:0}
+h2{border-top:1px solid #ddd;padding-top:16px}
+</style></head><body>
+<h1>Čūska, kas mācās (Q-learning)</h1>
+<p class="sub">Katrs eksperiments: 3000 treniņa spēles. Izvēle — sēklas 500–519,
+gala salīdzinājums — turnīra sēklas 42–61. Labākais eksperiments: <b>E5</b>.</p>
+
+<h2>Eksperimenti (validācija, vidēji āboli)</h2>
+<table><tr><th>Kods</th><th>Eksperiments</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>mana_karte</th><th>Vidēji</th><th>Stāvokļi</th></tr><tr><td>E1</td><td>Bāze: 11 pazīmes, karte_1</td><td>23.9</td><td>13.8</td><td>4.6</td><td>7.3</td><td><b>14.1</b></td><td>255</td></tr><tr><td>E2</td><td>Bāze ar γ = 0,95 un lēnāku ε samazināšanu</td><td>22.4</td><td>5.8</td><td>2.8</td><td>4.2</td><td><b>10.3</b></td><td>256</td></tr><tr><td>E3</td><td>+ 3 strupceļa pazīmes (14), karte_1</td><td>40.0</td><td>27.1</td><td>5.0</td><td>24.0</td><td><b>24.0</b></td><td>750</td></tr><tr><td>E4</td><td>+ treniņš visās 3 kartēs</td><td>36.5</td><td>38.4</td><td>21.1</td><td>17.1</td><td><b>32.0</b></td><td>683</td></tr><tr><td>E5</td><td>+ treniņa atalgojums par tuvošanos ābolam</td><td>41.8</td><td>31.9</td><td>22.6</td><td>12.8</td><td><b>32.1</b></td><td>731</td></tr></table>
+
+<h2>1. attēls. Mācīšanās līkne</h2>
+<figure><img src="fig1_macisanas_likne.png"></figure>
+<p>Bāzes aģents (E1) kartē karte_1 iemācās līdz ~20 āboliem spēlē, bet
+ar strupceļa pazīmēm (E3) — līdz ~30. Treniņš trīs kartēs (E4, E5) līkni pazemina, jo tajā ir arī grūtākās kartes,
+taču aģents tad prot spēlēt visur (sk. 3. attēlu).</p>
+
+<h2>2. attēls. Pirms un pēc (E5, karte_2)</h2>
+<div class="gifs"><figure><img src='fig2_pec_10.gif'><figcaption>pēc 10 spēlēm: 3 āboli</figcaption></figure><figure><img src='fig2_pec_100.gif'><figcaption>pēc 100 spēlēm: 3 āboli</figcaption></figure><figure><img src='fig2_pec_1000.gif'><figcaption>pēc 1000 spēlēm: 15 āboli</figcaption></figure></div>
+<p>Viena un tā pati spēle (karte_2, sēkla 500) ar ε = 0 trīs treniņa brīžos. Pēc 10 spēlēm Q tabulā ir tikai daži
+stāvokļi, tāpēc čūska izvēlas gandrīz vienmēr to pašu darbību; vēlāk tā mērķtiecīgi iet pie āboliem un apiet sienu.</p>
+
+<h2>3. attēls. Salīdzinājums visās kartēs</h2>
+<figure><img src="fig3_salidzinajums.png"></figure>
+<p>Nejaušais aģents apēd vidēji 0.0 ābolu, bāze (E1) — 10.5,
+labākais (E5) — 23.3. Bāzes aģents kartē karte_3 krīt līdz 5.5,
+jo karte_1 tam nekad nav rādījusi iekšējās sienas un 11 pazīmes neredz strupceļus. Savā kartē, kurā netrenēja,
+labākais aģents apēd 9.8 ābolu: pazīmes ir relatīvas, tāpēc zināšanas pārnesas.</p>
+
+<h2>4. attēls. Nāves iemesli</h2>
+<figure><img src="fig4_naves_iemesli.png"></figure>
+<p>Kartēs ar sienām (karte_2, karte_3) bāzes aģents 70 % spēļu beidz ar riņķošanu:
+ābols ir aiz sienas, 11 pazīmes saka tikai "ābols pa labi" un "briesmas taisni", un čūska griežas uz vietas, līdz
+iestājas bads. Labākajam aģentam riņķošanas ir 42 %. Kartē karte_1 abi
+galvenokārt iet bojā paša ķermenī, kad čūska kļūst gara: pazīmes redz tikai blakus šūnas.</p>
+
+<h2>5. attēls. Kur čūska iet bojā (E5, 100 spēles katrā kartē)</h2>
+<figure><img src="fig5_siltumkarte.png"></figure>
+<p>Tumšāka šūna — vairāk nāvju (riņķošanas gadījumā — galvas vieta badā). Cipars sienas šūnā — cik reizes čūska
+tajā ietriecās. Kartē karte_1 nāves ir izkliedētas pa laukumu (čūska sapinas pati sevī), kartēs ar sienām tās
+sablīvējas tieši pie iekšējām sienām.</p>
+</body></html>

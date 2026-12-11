@@ -116,7 +116,7 @@ class BlackjackTournament:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("Blackjack botu turnīrs")
-        self.root.minsize(1200, 700)
+        self.root.minsize(920, 700)
         self.root.configure(bg="#e8eef2")
 
         self.bots, load_errors = load_bots()
@@ -129,15 +129,10 @@ class BlackjackTournament:
         self.phase = "ready"
         self.auto_running = False
         self.after_id = None
-        self.animation_after_id = None
-        self.bot_action_iterator = None
-        self.fast_batch_active = False
         self.log_lines = []
         self.search_matches = []
         self.search_match_index = -1
         self.search_query = None
-        self.live_bot_name = None
-        self.live_hand_index = 0
 
         self._build_ui()
         self.root.bind_all("<Control-f>", self.focus_log_search)
@@ -157,21 +152,18 @@ class BlackjackTournament:
         settings.pack(fill="x", padx=10, pady=(10, 5))
 
         self.vars = {
-            "rounds": tk.StringVar(value="10000"),
+            "rounds": tk.StringVar(value="100"),
             "bankroll": tk.StringVar(value="1000"),
             "decks": tk.StringVar(value="4"),
             "cut_percent": tk.StringVar(value="75"),
-            "delay_ms": tk.StringVar(value="0"),
-            "step_ms": tk.StringVar(value="0"),
-            "batch_size": tk.StringVar(value="1"),
+            "delay_ms": tk.StringVar(value="200"),
         }
         fields = (
-            ("Maks. partiju skaits", "rounds", 1, 1000000),
+            ("Partiju skaits", "rounds", 1, 100000),
             ("Sākuma čipi", "bankroll", 10, 100000000),
             ("Kavu skaits", "decks", 1, 16),
             ("Jaukt pie izspēlētiem %", "cut_percent", 50, 95),
-            ("Raundu pauze (ms)", "delay_ms", 0, 10000),
-            ("Gājiena solis (ms)", "step_ms", 0, 2000),
+            ("Auto pauze (ms)", "delay_ms", 0, 10000),
         )
         for column, (label, key, low, high) in enumerate(fields):
             frame = ttk.Frame(settings)
@@ -184,29 +176,6 @@ class BlackjackTournament:
                 to=high,
                 width=12,
             ).pack()
-
-        self.fast_mode_var = tk.BooleanVar(value=True)
-        ttk.Checkbutton(
-            settings,
-            text="Ātrā simulācija (bez darbību pauzēm)",
-            variable=self.fast_mode_var,
-        ).grid(row=1, column=0, columnspan=2, padx=4, sticky="w")
-        batch_frame = ttk.Frame(settings)
-        batch_frame.grid(row=1, column=2, padx=4, sticky="w")
-        ttk.Label(batch_frame, text="Kārtis/tabula ik pēc N raundiem").pack(anchor="w")
-        ttk.Spinbox(
-            batch_frame,
-            textvariable=self.vars["batch_size"],
-            from_=1,
-            to=100000,
-            width=12,
-        ).pack()
-        self.last_standing_var = tk.BooleanVar(value=True)
-        ttk.Checkbutton(
-            settings,
-            text="Turpināt līdz pēdējam botam",
-            variable=self.last_standing_var,
-        ).grid(row=1, column=4, columnspan=2, padx=4, sticky="w")
 
         self.auto_dealer_var = tk.BooleanVar(value=True)
         ttk.Checkbutton(
@@ -289,8 +258,6 @@ class BlackjackTournament:
             raise ValueError("Visiem turnīra parametriem jābūt veseliem skaitļiem.") from exc
         if values["rounds"] < 1:
             raise ValueError("Partiju skaitam jābūt vismaz 1.")
-        if values["rounds"] > 1000000:
-            raise ValueError("Partiju skaits nedrīkst pārsniegt 1000000.")
         if values["bankroll"] < 10:
             raise ValueError("Sākuma čipu skaitam jābūt vismaz 10.")
         if values["decks"] < 1:
@@ -299,10 +266,6 @@ class BlackjackTournament:
             raise ValueError("Jaukšanas slieksnim jābūt no 50% līdz 95%.")
         if values["delay_ms"] < 0:
             raise ValueError("Auto pauze nedrīkst būt negatīva.")
-        if values["step_ms"] < 0:
-            raise ValueError("Gājiena solis nedrīkst būt negatīvs.")
-        if not 1 <= values["batch_size"] <= 100000:
-            raise ValueError("Attēlošanas bloka izmēram jābūt no 1 līdz 100000.")
         return values
 
     def new_tournament(self):
@@ -312,11 +275,6 @@ class BlackjackTournament:
             messagebox.showerror("Nederīgi parametri", str(exc), parent=self.root)
             return
         self.stop_auto()
-        if self.animation_after_id is not None:
-            self.root.after_cancel(self.animation_after_id)
-            self.animation_after_id = None
-        self.bot_action_iterator = None
-        self.fast_batch_active = False
         self.round_number = 0
         self.shoe = make_shoe(self.settings["decks"])
         self.history = []
@@ -340,7 +298,7 @@ class BlackjackTournament:
         if self.phase not in {"ready", "round_done"}:
             self._set_status("Vispirms pabeidziet pašreizējo partiju.")
             return
-        if self._tournament_complete():
+        if self.round_number >= self.settings["rounds"]:
             self._finish_tournament()
             return
         active = [bot for bot in self.bots if bot.bankroll >= 10]
@@ -388,23 +346,11 @@ class BlackjackTournament:
 
         self._log(f"Partija {self.round_number}/{self.settings['rounds']} sākusies.")
         self.phase = "players"
-        if (
-            getattr(self, "root", None) is None
-            or getattr(self, "fast_batch_active", False)
-            or self._fast_mode_enabled()
-        ):
-            self._play_all_bots(active)
+        self._play_all_bots(active)
+        if self.phase == "players":
             self._begin_dealer_turn()
-            if not getattr(self, "fast_batch_active", False):
-                self._refresh_scoreboard()
-                self._draw_table()
-        else:
-            self.bot_action_iterator = self._bot_action_steps(active)
-            self._render_live_state()
-            self.animation_after_id = self.root.after(
-                0,
-                self._advance_bot_action,
-            )
+        self._refresh_scoreboard()
+        self._draw_table()
 
     @staticmethod
     def _new_hand(bet: int, was_split: bool = False) -> dict:
@@ -419,20 +365,12 @@ class BlackjackTournament:
         return card
 
     def _play_all_bots(self, active: list[BotPlayer]):
-        for _ in self._bot_action_steps(active):
-            pass
-
-    def _bot_action_steps(self, active: list[BotPlayer]):
         for bot in active:
-            self.live_bot_name = bot.name
             hand_index = 0
             while hand_index < len(bot.hands):
-                self.live_hand_index = hand_index
                 hand = bot.hands[hand_index]
                 if is_natural(hand["cards"]):
                     hand["done"] = True
-                    self._render_live_state()
-                    yield
                     hand_index += 1
                     continue
                 actions = 0
@@ -441,8 +379,6 @@ class BlackjackTournament:
                     if actions > 40:
                         self._log(f"{bot.name}: pārāk daudz gājienu; roka apturēta.")
                         hand["done"] = True
-                        self._render_live_state()
-                        yield
                         break
                     can_double = len(hand["cards"]) == 2 and bot.bankroll >= hand["bet"]
                     pair = (
@@ -494,28 +430,9 @@ class BlackjackTournament:
                         )
                     else:
                         hand["done"] = True
-                    self._render_live_state()
-                    yield
                 if hand_value(hand["cards"]) > 21:
                     self._log(f"{bot.name}: bust ({hand_value(hand['cards'])}).")
                 hand_index += 1
-        self.live_bot_name = None
-
-    def _advance_bot_action(self):
-        self.animation_after_id = None
-        if self.bot_action_iterator is None:
-            return
-        try:
-            next(self.bot_action_iterator)
-        except StopIteration:
-            self.bot_action_iterator = None
-            self.live_bot_name = None
-            self._begin_dealer_turn()
-            return
-        self.animation_after_id = self.root.after(
-            self.settings.get("step_ms", 0),
-            self._advance_bot_action,
-        )
 
     def _begin_dealer_turn(self):
         self.phase = "dealer"
@@ -523,36 +440,15 @@ class BlackjackTournament:
         self.history.append(self.dealer_hand[1])
         dealer_total = hand_value(self.dealer_hand)
         self._log(f"Dīlera kārtis: {self._format_hand(self.dealer_hand)} ({dealer_total}).")
-        self._render_live_state()
+        self._draw_table()
         if self.auto_dealer_var.get():
-            if (
-                getattr(self, "root", None) is None
-                or getattr(self, "fast_batch_active", False)
-                or self._fast_mode_enabled()
-            ):
-                while hand_value(self.dealer_hand) < 17:
-                    self.dealer_hand.append(self._draw_card(visible=True))
-                self._settle_round()
-            else:
-                self._dealer_auto_step()
+            while hand_value(self.dealer_hand) < 17:
+                self.dealer_hand.append(self._draw_card(visible=True))
+            self._settle_round()
         else:
             self.hit_button.configure(state="normal")
             self.stand_button.configure(state="normal")
             self._set_status("Dīlera gājiens: ņemiet kārti vai stājieties.")
-
-    def _dealer_auto_step(self):
-        self.animation_after_id = None
-        if hand_value(self.dealer_hand) >= 17:
-            self._settle_round()
-            return
-        self.dealer_hand.append(self._draw_card(visible=True))
-        total = hand_value(self.dealer_hand)
-        self._log(f"Dīleris paņēma kārti; punktu summa: {total}.")
-        self._render_live_state()
-        self.animation_after_id = self.root.after(
-            self.settings.get("step_ms", 0),
-            self._dealer_auto_step,
-        )
 
     def dealer_hit(self):
         if self.phase != "dealer":
@@ -560,7 +456,7 @@ class BlackjackTournament:
         self.dealer_hand.append(self._draw_card(visible=True))
         total = hand_value(self.dealer_hand)
         self._log(f"Dīleris paņēma kārti; punktu summa: {total}.")
-        self._render_live_state()
+        self._draw_table()
         if total >= 17:
             self.dealer_stand()
         else:
@@ -601,20 +497,15 @@ class BlackjackTournament:
                     f"{bot.name}: {self._format_hand(hand['cards'])} — {result}, "
                     f"likme {hand['bet']}, čipi {self._format_chips(bot.bankroll)}."
                 )
+        self._refresh_scoreboard()
+        self._draw_table()
         self._set_status(
             f"Partija {self.round_number}/{self.settings['rounds']} pabeigta. "
             f"Dīlerim {dealer_total}{' (bust)' if dealer_bust else ''}."
         )
-        if getattr(self, "fast_batch_active", False):
-            self._refresh_scoreboard()
-            if getattr(self, "root", None) is not None:
-                self.root.update_idletasks()
-        else:
-            self._refresh_scoreboard()
-            self._draw_table()
-        if self.auto_running and not getattr(self, "fast_batch_active", False):
+        if self.auto_running:
             self._schedule_next_round()
-        elif self._tournament_complete():
+        elif self.round_number >= self.settings["rounds"]:
             self._finish_tournament()
 
     def toggle_auto(self):
@@ -631,9 +522,6 @@ class BlackjackTournament:
         if self.phase == "dealer" and not self.auto_dealer_var.get():
             self._set_status("Vispirms pabeidziet dīlera gājienu.")
             return
-        if self._fast_mode_enabled() and not self.auto_dealer_var.get():
-            self._set_status("Ātrajai simulācijai jābūt ieslēgtam automātiskam dīlerim.")
-            return
         self.auto_running = True
         self.auto_button.configure(text="Apturēt auto")
         if self.phase in {"ready", "round_done"}:
@@ -649,64 +537,11 @@ class BlackjackTournament:
     def _schedule_next_round(self, delay=None):
         if not self.auto_running:
             return
-        if self._tournament_complete():
+        if self.round_number >= self.settings["rounds"]:
             self._finish_tournament()
-            return
-        if self._fast_mode_enabled():
-            self.after_id = self.root.after(0, self._run_fast_batch)
             return
         wait = self.settings["delay_ms"] if delay is None else delay
         self.after_id = self.root.after(wait, self._auto_next_round)
-
-    def _run_fast_batch(self):
-        self.after_id = None
-        if not self.auto_running:
-            return
-        if not self.auto_dealer_var.get():
-            self.stop_auto()
-            self._set_status(
-                "Ātrajai simulācijai jābūt ieslēgtam automātiskam dīlerim."
-            )
-            return
-
-        self.fast_batch_active = True
-        try:
-            for _ in range(self.settings["batch_size"]):
-                if not self.auto_running or self.phase == "finished":
-                    break
-                if self.phase not in {"ready", "round_done"}:
-                    break
-                self.play_next_round()
-                if self.phase not in {"round_done", "finished"}:
-                    break
-        finally:
-            self.fast_batch_active = False
-
-        self._draw_table()
-        self._refresh_log()
-        if self.phase != "finished":
-            self._set_status(
-                f"Ātrā simulācija: {self.round_number}/"
-                f"{self.settings['rounds']} partijas."
-            )
-        self.root.update_idletasks()
-        if self.auto_running:
-            self._schedule_next_round(delay=0)
-
-    def _fast_mode_enabled(self) -> bool:
-        fast_mode = getattr(self, "fast_mode_var", None)
-        return fast_mode is not None and fast_mode.get()
-
-    def _tournament_complete(self) -> bool:
-        if self.round_number >= self.settings["rounds"]:
-            return True
-        if self.round_number and self._last_standing_enabled():
-            return sum(bot.bankroll >= 10 for bot in self.bots) <= 1
-        return False
-
-    def _last_standing_enabled(self) -> bool:
-        last_standing = getattr(self, "last_standing_var", None)
-        return last_standing is not None and last_standing.get()
 
     def _auto_next_round(self):
         self.after_id = None
@@ -727,12 +562,7 @@ class BlackjackTournament:
             f"Uzvarētājs: {outcome} ({self._format_chips(highest)} čipi)."
         )
         self._log(f"Turnīra uzvarētājs: {outcome} ar {self._format_chips(highest)} čipiem.")
-        if not getattr(self, "fast_batch_active", False):
-            messagebox.showinfo(
-                "Turnīrs pabeigts",
-                self.status_var.get(),
-                parent=self.root,
-            )
+        messagebox.showinfo("Turnīrs pabeigts", self.status_var.get(), parent=self.root)
 
     def _refresh_scoreboard(self):
         for item in self.score_tree.get_children():
@@ -753,12 +583,6 @@ class BlackjackTournament:
     def _format_hand(hand: list[str]) -> str:
         return " ".join(f"{card[:-1]}{SUIT_NAMES[card[-1]]}" for card in hand)
 
-    def _render_live_state(self):
-        if getattr(self, "fast_batch_active", False):
-            return
-        self._refresh_scoreboard()
-        self._draw_table()
-
     def _draw_table(self):
         self.table.delete("all")
         width = max(self.table.winfo_width(), 900)
@@ -777,17 +601,8 @@ class BlackjackTournament:
             row, column = divmod(index, columns)
             x = column * cell_width + cell_width // 2
             y = 185 + row * 165
-            active = bot.name == getattr(self, "live_bot_name", None)
             label = f"{bot.name}  |  {self._format_chips(bot.bankroll)} čipi"
-            if active:
-                label += "  |  GĀJIENS"
-            self.table.create_text(
-                x,
-                y,
-                text=label,
-                fill="#ffe08a" if active else "white",
-                font=("Segoe UI", 10, "bold"),
-            )
+            self.table.create_text(x, y, text=label, fill="white", font=("Segoe UI", 10, "bold"))
             cards = [(hand["cards"], hand["bet"]) for hand in bot.hands]
             if len(cards) <= 1:
                 for hand_cards, bet in cards:
@@ -838,12 +653,6 @@ class BlackjackTournament:
     def _log(self, line: str):
         self.log_lines.append(line)
         self.log_lines = self.log_lines[-300:]
-        if not hasattr(self, "log_text") or getattr(self, "fast_batch_active", False):
-            return
-
-        self._refresh_log()
-
-    def _refresh_log(self):
         if not hasattr(self, "log_text"):
             return
         self.log_text.configure(state="normal")
