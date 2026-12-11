@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import torch
 
-from mans_projekts_signs import (
+from signs.Undine.mans_projekts_signs import (
     HISTORY_PATH, REPORT_DIR, SEED, WEIGHTS_PATH, channel_stats,
     get_device, get_gtsrb_data, load_images, split_train_val, train_model,
 )
