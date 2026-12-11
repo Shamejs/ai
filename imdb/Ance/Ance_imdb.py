@@ -492,6 +492,32 @@ def review_error_cues(text):
     return cues or ["jāpārbauda plašāks konteksts un atzīmes atbilstība"]
 
 
+def explain_review_error_cues(cues):
+    explanations = {
+        "nolieguma vārdi": (
+            "Noliegums var mainīt blakus esošo vārdu nozīmi (piemēram, "
+            "'not good'). Modelis var piešķirt svaru atsevišķiem vārdiem, "
+            "nepietiekami uztverot nolieguma tvērumu."
+        ),
+        "pretstatījuma vārdi": (
+            "Pēc pretstatījuma vārda (piemēram, 'but' vai 'although') "
+            "bieži seko galvenais vērtējums. Modelis var kļūdaini uztvert "
+            "otru teikuma daļu kā mazāk svarīgu."
+        ),
+        "iespējama ironija vai sarkasms": (
+            "Vārdi var paust pretēju nozīmi to burtiskajam sentimentam. "
+            "Noteikums atrod tikai iespējamu ironijas frāzi, nevis pierāda "
+            "ironiju."
+        ),
+        "jāpārbauda plašāks konteksts un atzīmes atbilstība": (
+            "Noteikumi nav atraduši konkrētu lingvistisku norādi. "
+            "Jāpārbauda viss atsauksmes konteksts un tas, vai datu kopas "
+            "atzīme atbilst atsauksmes saturam."
+        ),
+    }
+    return " ".join(explanations[cue] for cue in cues)
+
+
 def analyze_errors(best, test_texts, test_labels, probabilities):
     predictions = best["model"].predict(test_texts)
     confidence = np.maximum(1 - probabilities, probabilities)
@@ -499,6 +525,7 @@ def analyze_errors(best, test_texts, test_labels, probabilities):
     error_rows = []
     for index in wrong_indices:
         predicted = int(predictions[index])
+        review_cues = review_error_cues(test_texts[index])
         error_rows.append(
             {
                 "text": test_texts[index],
@@ -509,7 +536,9 @@ def analyze_errors(best, test_texts, test_labels, probabilities):
                     "neskaidra kļūda" if confidence[index] < 0.60 else "pārliecinoša kļūda"
                 ),
                 "feature_drivers": "",
-                "review_cues": "; ".join(review_error_cues(test_texts[index])),
+                "review_cues": "; ".join(review_cues),
+                "review_cue_explanation": explain_review_error_cues(review_cues),
+                "top_3_confidence_rank": "",
             }
         )
     errors = pd.DataFrame(
@@ -522,6 +551,8 @@ def analyze_errors(best, test_texts, test_labels, probabilities):
             "confidence_type",
             "feature_drivers",
             "review_cues",
+            "review_cue_explanation",
+            "top_3_confidence_rank",
         ],
     )
 
@@ -555,6 +586,7 @@ def analyze_errors(best, test_texts, test_labels, probabilities):
         top_errors = errors.nlargest(3, "confidence")
         print("\n=== 3 pārliecinošākās kļūdainās prognozes ===")
         for rank, (_, row) in enumerate(top_errors.iterrows(), start=1):
+            errors.loc[row.name, "top_3_confidence_rank"] = str(rank)
             print(
                 f"\n[{rank}] Patiesā klase: {row['true_label']}; "
                 f"prognoze: {row['predicted_label']}; "
@@ -573,6 +605,11 @@ def analyze_errors(best, test_texts, test_labels, probabilities):
             print(f"Teksts: {row['text'][:500]}...")
             print(f"Svarīgākās pazīmes: {errors.loc[row.name, 'feature_drivers'] or 'nav atrastas'}")
             print(f"Analīzes norādes: {row['review_cues']}")
+            print(f"Iespējamais skaidrojums: {row['review_cue_explanation']}")
+        print(
+            "Piezīme: šie ir automātiski noteiktu teksta pazīmju iespējamie "
+            "skaidrojumi, nevis pierādīti kļūdas cēloņi."
+        )
 
     errors.to_csv(OUTPUT_DIR / "error_predictions.csv", index=False)
     print(

@@ -15,6 +15,8 @@ Datus Git repozitorijā neliek.
 | [Ance](Ance/) | `Ance_imdb.py` |
 | [Zane Golmane](Zane%20Golmane/) | `sentiment_model.py` |
 
+Klāva vietējais, vēl neiesniegtais risinājums: [Klavs/README.md](Klavs/README.md).
+
 ## Kur to izmanto praksē
 
 Teksta klasifikācija: vārdu biežumi, svērta summa, varbūtība.

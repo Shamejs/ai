@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceļa zīmju atpazīšana (GTSRB) — atskaite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111214;--panel:#16171a;--line:#26272c;--text:#e6e6e9;--text-2:#b4b5bc;
+--muted:#84868f;--faint:#5d5f68;--accent:#8f80f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:400 13px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}
+p{margin:6px 0;color:var(--text-2)}a{color:var(--accent)}li{color:var(--text-2)}
+.sub{color:var(--muted);margin-bottom:18px}
+nav,section,.stats{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+nav{padding:12px 16px;margin-bottom:16px}nav ol{margin:6px 0 0;padding-left:20px}
+section{padding:16px;margin-bottom:16px}
+img{max-width:100%;height:auto;border-radius:8px;display:block}
+.stats{display:flex;flex-wrap:wrap;margin-bottom:16px;overflow:hidden}
+.stats div{flex:1 1 150px;padding:9px 12px;border-right:1px solid var(--line)}
+.stats small{display:block;color:var(--faint);font-size:11px}
+.stats b{font:600 15px "JetBrains Mono",ui-monospace,Consolas,monospace}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;text-align:right;white-space:nowrap}
+tr.best td{background:rgba(143,128,245,.10)}
+.concl{border-left:2px solid var(--accent);padding-left:10px;margin-top:10px}
+</style></head><body><main>
+<h1>Ceļa zīmju atpazīšana (GTSRB)</h1>
+<p class="sub">Zane Goldmane · atskaiti izveidoja <code>evaluate.py</code> · seed = 42 ·
+treniņam 31379, validācijai 7830, testam 12630 attēli</p>
+
+<div class="stats">
+<div><small>Testa accuracy</small><b>99,42 %</b></div>
+<div><small>Testa macro F1</small><b>0,9916</b></div>
+<div><small>Validācijas accuracy</small><b>99,31 %</b></div>
+<div><small>Bāzes modelis (validācija)</small><b>90,06 %</b></div>
+<div><small>Parametri</small><b>823499</b></div>
+</div>
+
+<nav><b>Saturs</b><ol><li><a href='#att1'>1. att. Klašu piemēri</a></li><li><a href='#att2'>2. att. Klašu lielums</a></li><li><a href='#att3'>3. att. Treniņa līknes</a></li><li><a href='#att4'>4. att. Eksperimentu salīdzinājums</a></li><li><a href='#att5'>5. att. Zīmju minēšanas režģis</a></li><li><a href='#att6'>6. att. Kļūdu matrica</a></li><li><a href='#att7'>7. att. Filtru redze</a></li><li><a href='#att8'>8. att. Lielākās kļūdas</a></li><li><a href="#tabula">Eksperimentu tabula</a></li></ol></nav>
+
+<section><h2>Kopsavilkums</h2>
+<p>Paša būvēts CNN testa kopā sasniedz accuracy 99,42 % un macro F1 0,9916
+(mērķis: vismaz 95 %). Modeli, epohu un visas izmaiņas izvēlējos pēc validācijas kopas (skat. 3. un 4. att.),
+testa kopu lietoju vienu reizi beigās. Biežākās kļūdas ir starp līdzīgām zīmēm (skat. 6. un 8. att.).</p></section>
+
+<section id="att1"><h2>1. att. Klašu piemēri</h2>
+<img src="fig1_klasu_piemeri.png" alt="Trīs nejauši treniņa attēli no katras no 43 klasēm">
+<p class="concl">Katrai klasei ir 3 nejauši treniņa attēli. Attēlu gaišums, asums un izmērs ļoti atšķiras,
+un daudzas klases atšķiras tikai ar ciparu vai mazu simbolu zīmes vidū.</p></section>
+
+<section id="att2"><h2>2. att. Klašu lielums</h2>
+<img src="fig2_klasu_lielums.png" alt="Treniņa attēlu skaits katrā klasē">
+<p class="concl">Klases nav līdzsvarotas: mazākajā ir 210 attēli, lielākajā — 2250.
+Tāpēc blakus accuracy rēķinu macro F1, kur katrai klasei ir vienāds svars.</p></section>
+
+<section id="att3"><h2>3. att. Treniņa līknes</h2>
+<img src="fig3_trenina_liknes.png" alt="Treniņa un validācijas loss un accuracy pa epohām">
+<p class="concl">Pārmācīšanās sākas ap 5. epohu (pārtrauktā līnija). No tās validācijas loss vairs būtiski nekrīt
+(0,029 toreiz, 0,035 pēdējā epohā), bet treniņa loss turpina krist
+no 0,0645 līdz 0,0031: modelis iegaumē treniņa attēlus.
+Saglabāti ir 24. epohas svari, jo tajā validācijas accuracy ir augstākā (99,31 %).</p></section>
+
+<section id="att4"><h2>4. att. Eksperimentu salīdzinājums</h2>
+<img src="fig4_eksperimenti.png" alt="Validācijas accuracy katram eksperimentam">
+<p class="concl">Katrs solis pieliek vienu izmaiņu labākajam līdzšinējam modelim, 12 epohas katram.
+Izmaiņa paliek tikai tad, ja validācijas accuracy pieaug. Bāzes modelis dod 90,06 %,
+labākais solis — 99,34 %. Pilna tabula ir atskaites beigās.</p></section>
+
+<section id="att5"><h2>5. att. Zīmju minēšanas režģis</h2>
+<img src="fig5_minejumu_rezgis.png" alt="16 testa zīmes ar modeļa minējumu un pārliecību">
+<p class="concl">16 testa zīmes: 4 tumšas, 4 izplūdušas, 4 slīpas (zīmes rāmītis nav kvadrāts), 2 nejaušas un
+2 ar nolūku izvēlētas modeļa kļūdas. Zaļš rāmītis ir pareizs minējums, sarkans — kļūda. Pareizi ir 14 no 16.
+Apakšā ir divas varbūtākās klases ar modeļa pārliecību.</p></section>
+
+<section id="att6"><h2>6. att. Kļūdu matrica</h2>
+<img src="fig6_kludu_matrica.png" alt="Kļūdu matrica 43 x 43">
+<p class="concl">Gandrīz visi attēli ir uz diagonāles. Biežāk jauktās “dvīņu zīmes”:</p>
+<ul><li>Sniegs / apledojums → Velosipēdisti: 9 attēli (brīdinājuma zīmes)</li><li>Nelīdzens ceļš → Ceļa darbi: 8 attēli (brīdinājuma zīmes)</li><li>Sniegs / apledojums → Slidens ceļš: 7 attēli (brīdinājuma zīmes)</li><li>60 km/h → 80 km/h: 6 attēli (ātruma ierobežojumi)</li><li>Citas briesmas → Savvaļas dzīvnieki: 4 attēli (brīdinājuma zīmes)</li><li>Krustojums ar mazāk svarīgu ceļu → Sniegs / apledojums: 3 attēli (brīdinājuma zīmes)</li></ul>
+<p>Visbiežāk modelis “Sniegs / apledojums” nosauc par “Velosipēdisti” (9 attēli).
+Zemākais F1 ir klasēm: Sniegs / apledojums (0,926), Velosipēdisti (0,952), Nelīdzens ceļš (0,957).</p></section>
+
+<section id="att7"><h2>7. att. Filtru redze</h2>
+<img src="fig7_filtru_redze.png" alt="STOP zīme un 8 pirmā Conv2D slāņa feature maps">
+<p class="concl">Pa kreisi ir ieejas zīme, pa labi — 8 pirmā Conv2D slāņa izejas (feature maps) pēc BatchNorm un ReLU.
+Gaišs pikselis nozīmē, ka filtrs tajā vietā reaģē stipri. Apraksts ir aprēķināts no filtra svariem:</p>
+<ul><li>filtrs 28: vertikālas malas (gaišāks pa kreisi)</li><li>filtrs 16: vertikālas malas (gaišāks pa kreisi)</li><li>filtrs 14: vertikālas malas (gaišāks pa labi)</li><li>filtrs 9: horizontālas malas (gaišāks apakšā)</li><li>filtrs 22: horizontālas malas (gaišāks apakšā)</li><li>filtrs 27: slīpas malas</li><li>filtrs 26: horizontālas malas (gaišāks augšā)</li><li>filtrs 8: horizontālas malas (gaišāks augšā)</li></ul></section>
+
+<section id="att8"><h2>8. att. Lielākās kļūdas</h2>
+<img src="fig8_lielakas_kludas.png" alt="Trīs testa attēli, kuros modelis kļūdījās ar vislielāko pārliecību">
+<p class="concl">Trīs testa attēli, kuros modelis kļūdījās ar vislielāko pārliecību:</p>
+<ul><li><b>50 km/h</b> nosaukta par <b>30 km/h</b> ar pārliecību 100,0 % (īstajai klasei 0,0 %). Attēls ir 42×48 px; izplūdis; abas zīmes ir vienā grupā (ātruma ierobežojumi: apaļa zīme ar sarkanu malu, atšķiras tikai cipari). <code>Test/02494.png</code></li><li><b>Sniegs / apledojums</b> nosaukta par <b>Slidens ceļš</b> ar pārliecību 100,0 % (īstajai klasei 0,0 %). Attēls ir 38×36 px; pārgaismots (vidējais gaišums 228 no 255); abas zīmes ir vienā grupā (brīdinājuma zīmes: sarkans trijstūris, atšķiras tikai mazais simbols vidū). <code>Test/01709.png</code></li><li><b>100 km/h</b> nosaukta par <b>120 km/h</b> ar pārliecību 100,0 % (īstajai klasei 0,0 %). Attēls ir 39×40 px; abas zīmes ir vienā grupā (ātruma ierobežojumi: apaļa zīme ar sarkanu malu, atšķiras tikai cipari). <code>Test/07330.png</code></li></ul></section>
+
+<section id="tabula"><h2>Eksperimentu tabula</h2>
+<div class='scroll'><table><thead><tr><th>Nr.</th><th>Eksperiments</th><th>Kas mainīts</th><th>Treniņa acc (pēdējā epoha)</th><th>Validācijas acc</th><th>Lēmums</th></tr></thead><tbody><tr class='best'><td>E1</td><td>Bāzes modelis</td><td>3 Conv2D slāņi, viss attēls 32×32</td><td class='n'>100,00 %</td><td class='n'>90,06 %</td><td>paturēts</td></tr><tr class='best'><td>E2</td><td>+ BatchNorm</td><td>BatchNorm2d pēc katra Conv2D</td><td class='n'>100,00 %</td><td class='n'>96,14 %</td><td>paturēts</td></tr><tr class='best'><td>E3</td><td>+ Dropout</td><td>Dropout 0,4 pirms pēdējā slāņa, 0,2 pēc blokiem</td><td class='n'>99,00 %</td><td class='n'>97,84 %</td><td>paturēts</td></tr><tr class='best'><td>E4</td><td>+ augmentācija</td><td>pagrieziens ±12°, mērogs, nobīde, gaišums (bez spoguļa)</td><td class='n'>95,80 %</td><td class='n'>98,01 %</td><td>paturēts</td></tr><tr class='best'><td>E5</td><td>+ Roi izgriešana</td><td>zīme izgriezta pēc Roi, tad 32×32</td><td class='n'>98,15 %</td><td class='n'>98,74 %</td><td>paturēts</td></tr><tr class=''><td>E6</td><td>+ klašu svari</td><td>retāka klase dod lielāku loss svaru</td><td class='n'>94,82 %</td><td class='n'>98,16 %</td><td>atmests</td></tr><tr class='best'><td>E7</td><td>+ dziļāks tīkls</td><td>2 Conv2D katrā blokā (6 Conv2D slāņi)</td><td class='n'>99,56 %</td><td class='n'>99,34 %</td><td>paturēts</td></tr><tr class='best'><td>—</td><td>Gala modelis</td><td>paturētās izmaiņas, 30 epohas, labākā epoha 24</td><td class='n'>–</td><td class='n'>99,31 %</td><td>saglabāts</td></tr></tbody></table></div>
+<p>Validācijas kopa ir atdalīta pa sērijām (<code>split_train_val</code>, seed 42).
+Eksperimentu skaitļi ir labākās epohas validācijas accuracy. Testa kopa eksperimentos nav lietota.</p></section>
+</main></body></html>

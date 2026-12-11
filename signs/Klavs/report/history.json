@@ -1,0 +1,343 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "train_count": 31379,
+  "validation_count": 7830,
+  "experiments": [
+    {
+      "id": "E1",
+      "name": "Bāzes CNN",
+      "note": "Pilns attēls, bez BatchNorm un Dropout",
+      "config": {
+        "roi": false,
+        "batch_norm": false,
+        "dropout": 0.0,
+        "seed": 42,
+        "batch_size": 256
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 2.2475827698471433,
+          "train_accuracy": 0.35511010548455973,
+          "validation_loss": 1.5069986581802368,
+          "validation_accuracy": 0.5234993696212769
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7039748358650141,
+          "train_accuracy": 0.7837725867618471,
+          "validation_loss": 0.99675452709198,
+          "validation_accuracy": 0.7141762375831604
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3782158786757255,
+          "train_accuracy": 0.9010484719079639,
+          "validation_loss": 0.9418636560440063,
+          "validation_accuracy": 0.7375478744506836
+        }
+      ],
+      "best_validation_accuracy": 0.7375478744506836,
+      "train_accuracy": 0.9010484719079639,
+      "seconds": 208.4,
+      "kept": true
+    },
+    {
+      "id": "E2",
+      "name": "+ BatchNorm",
+      "note": "BatchNorm stabilizē konvolūciju slāņu mācīšanos",
+      "config": {
+        "roi": false,
+        "batch_norm": true,
+        "dropout": 0.0,
+        "seed": 42,
+        "batch_size": 256
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 1.1628225862057677,
+          "train_accuracy": 0.6910035373976227,
+          "validation_loss": 0.49923139810562134,
+          "validation_accuracy": 0.8597701191902161
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.13347692111707515,
+          "train_accuracy": 0.9772777972529398,
+          "validation_loss": 0.3058646619319916,
+          "validation_accuracy": 0.9118773937225342
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.06813965417443994,
+          "train_accuracy": 0.9928933363077217,
+          "validation_loss": 0.27711206674575806,
+          "validation_accuracy": 0.9238824844360352
+        }
+      ],
+      "best_validation_accuracy": 0.9238824844360352,
+      "train_accuracy": 0.9928933363077217,
+      "seconds": 230.5,
+      "kept": true
+    },
+    {
+      "id": "E3",
+      "name": "+ Dropout",
+      "note": "Dropout mazina pārmācīšanos",
+      "config": {
+        "roi": false,
+        "batch_norm": true,
+        "dropout": 0.25,
+        "seed": 42,
+        "batch_size": 256
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 1.3887503241711219,
+          "train_accuracy": 0.6129895790178145,
+          "validation_loss": 0.5188397169113159,
+          "validation_accuracy": 0.8572158217430115
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.21603894601258308,
+          "train_accuracy": 0.950858854648013,
+          "validation_loss": 0.2953937351703644,
+          "validation_accuracy": 0.9236270785331726
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.11724632890682087,
+          "train_accuracy": 0.97839319289971,
+          "validation_loss": 0.25276699662208557,
+          "validation_accuracy": 0.9352490305900574
+        }
+      ],
+      "best_validation_accuracy": 0.9352490305900574,
+      "train_accuracy": 0.97839319289971,
+      "seconds": 147.1,
+      "kept": true
+    },
+    {
+      "id": "E4",
+      "name": "+ ROI",
+      "note": "Izgriezta zīmes zona, bez fona",
+      "config": {
+        "roi": true,
+        "batch_norm": true,
+        "dropout": 0.25,
+        "seed": 42,
+        "batch_size": 256
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0513445859385964,
+          "train_accuracy": 0.7140762930622391,
+          "validation_loss": 0.32024243474006653,
+          "validation_accuracy": 0.9182630777359009
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.12346561488538525,
+          "train_accuracy": 0.973517320500972,
+          "validation_loss": 0.17936426401138306,
+          "validation_accuracy": 0.9553001523017883
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.06778545103488276,
+          "train_accuracy": 0.9890372542146021,
+          "validation_loss": 0.15787769854068756,
+          "validation_accuracy": 0.9613026976585388
+        }
+      ],
+      "best_validation_accuracy": 0.9613026976585388,
+      "train_accuracy": 0.9890372542146021,
+      "seconds": 118.7,
+      "kept": true
+    },
+    {
+      "id": "E5",
+      "name": "+ Augmentācija",
+      "note": "Nelieli pagriezieni un spilgtuma maiņa, bez spoguļošanas",
+      "config": {
+        "roi": true,
+        "batch_norm": true,
+        "dropout": 0.25,
+        "augment": true,
+        "seed": 42,
+        "batch_size": 256
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 1.2252278359283768,
+          "train_accuracy": 0.656840562159406,
+          "validation_loss": 0.3220374584197998,
+          "validation_accuracy": 0.921072781085968
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.20199806314578966,
+          "train_accuracy": 0.9505720386245579,
+          "validation_loss": 0.1657789796590805,
+          "validation_accuracy": 0.9605364203453064
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.11898541585864139,
+          "train_accuracy": 0.9753338219828548,
+          "validation_loss": 0.14417235553264618,
+          "validation_accuracy": 0.9647509455680847
+        }
+      ],
+      "best_validation_accuracy": 0.9647509455680847,
+      "train_accuracy": 0.9753338219828548,
+      "seconds": 157.4,
+      "kept": true
+    }
+  ],
+  "final": {
+    "config": {
+      "roi": true,
+      "batch_norm": true,
+      "dropout": 0.25,
+      "augment": true,
+      "seed": 42,
+      "batch_size": 256
+    },
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 1.2137482884916697,
+        "train_accuracy": 0.6597087223939577,
+        "validation_loss": 0.33351218700408936,
+        "validation_accuracy": 0.9039591550827026
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.18264406005911255,
+        "train_accuracy": 0.9535995410943625,
+        "validation_loss": 0.1997383087873459,
+        "validation_accuracy": 0.9372924566268921
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.09194398773297202,
+        "train_accuracy": 0.976895375888333,
+        "validation_loss": 0.11428458243608475,
+        "validation_accuracy": 0.9706258177757263
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.06259155831560281,
+        "train_accuracy": 0.9850536983332803,
+        "validation_loss": 0.10702090710401535,
+        "validation_accuracy": 0.9724137783050537
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0430897602651719,
+        "train_accuracy": 0.9892284648969055,
+        "validation_loss": 0.10074818134307861,
+        "validation_accuracy": 0.9734355211257935
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.03548631853353345,
+        "train_accuracy": 0.991076834825839,
+        "validation_loss": 0.0984686091542244,
+        "validation_accuracy": 0.9749680757522583
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.02859923501357039,
+        "train_accuracy": 0.9929889416488734,
+        "validation_loss": 0.10003980249166489,
+        "validation_accuracy": 0.9739463329315186
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.023811059396064222,
+        "train_accuracy": 0.994072468848593,
+        "validation_loss": 0.09464038908481598,
+        "validation_accuracy": 0.9749680757522583
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.018238982999274508,
+        "train_accuracy": 0.9953790751776666,
+        "validation_loss": 0.07400733977556229,
+        "validation_accuracy": 0.9814814925193787
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.01543007189975838,
+        "train_accuracy": 0.996175786353931,
+        "validation_loss": 0.08278781175613403,
+        "validation_accuracy": 0.9795657992362976
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.01155439289414059,
+        "train_accuracy": 0.9972274451066,
+        "validation_loss": 0.08364610373973846,
+        "validation_accuracy": 0.9782886505126953
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.008740883604902517,
+        "train_accuracy": 0.9983109723063195,
+        "validation_loss": 0.07889842987060547,
+        "validation_accuracy": 0.9802043437957764
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.007004905940710966,
+        "train_accuracy": 0.9986615252238759,
+        "validation_loss": 0.07381932437419891,
+        "validation_accuracy": 0.981353759765625
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.006428854004032522,
+        "train_accuracy": 0.998725262117977,
+        "validation_loss": 0.07228607684373856,
+        "validation_accuracy": 0.9809706211090088
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.006958883489240838,
+        "train_accuracy": 0.9985977883297746,
+        "validation_loss": 0.0707215964794159,
+        "validation_accuracy": 0.9825031757354736
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.005794297586410023,
+        "train_accuracy": 0.9989164728002804,
+        "validation_loss": 0.07165441662073135,
+        "validation_accuracy": 0.9822477698326111
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.005323880795280964,
+        "train_accuracy": 0.9989802096943816,
+        "validation_loss": 0.07164052873849869,
+        "validation_accuracy": 0.9828863143920898
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.0053407602265801045,
+        "train_accuracy": 0.9988846043532299,
+        "validation_loss": 0.07149757444858551,
+        "validation_accuracy": 0.9830140471458435
+      }
+    ],
+    "best_validation_accuracy": 0.9830140471458435
+  }
+}

@@ -1,0 +1,133 @@
+{
+ "test_acc": 0.9942201108471892,
+ "test_f1": 0.9916180302322063,
+ "train_count": 31379,
+ "val_count": 7830,
+ "test_count": 12630,
+ "class_min": 210,
+ "class_max": 2250,
+ "parameters": 823499,
+ "experiment_epochs": 12,
+ "overfit_epoch": 5,
+ "grid_right": 14,
+ "pairs": [
+  [
+   9,
+   30,
+   29
+  ],
+  [
+   8,
+   22,
+   25
+  ],
+  [
+   7,
+   30,
+   23
+  ],
+  [
+   6,
+   3,
+   5
+  ],
+  [
+   4,
+   18,
+   31
+  ],
+  [
+   3,
+   11,
+   30
+  ]
+ ],
+ "filters": [
+  [
+   28,
+   "vertikālas malas (gaišāks pa kreisi)"
+  ],
+  [
+   16,
+   "vertikālas malas (gaišāks pa kreisi)"
+  ],
+  [
+   14,
+   "vertikālas malas (gaišāks pa labi)"
+  ],
+  [
+   9,
+   "horizontālas malas (gaišāks apakšā)"
+  ],
+  [
+   22,
+   "horizontālas malas (gaišāks apakšā)"
+  ],
+  [
+   27,
+   "slīpas malas"
+  ],
+  [
+   26,
+   "horizontālas malas (gaišāks augšā)"
+  ],
+  [
+   8,
+   "horizontālas malas (gaišāks augšā)"
+  ]
+ ],
+ "errors": [
+  {
+   "index": 2494,
+   "path": "Test/02494.png",
+   "true": 2,
+   "pred": 1,
+   "confidence": 0.9999996423721313,
+   "true_prob": 3.507861947582569e-07,
+   "facts": [
+    "attēls ir 42×48 px",
+    "izplūdis",
+    "abas zīmes ir vienā grupā (ātruma ierobežojumi: apaļa zīme ar sarkanu malu, atšķiras tikai cipari)"
+   ]
+  },
+  {
+   "index": 1709,
+   "path": "Test/01709.png",
+   "true": 30,
+   "pred": 23,
+   "confidence": 0.9999597072601318,
+   "true_prob": 3.970291402310977e-07,
+   "facts": [
+    "attēls ir 38×36 px",
+    "pārgaismots (vidējais gaišums 228 no 255)",
+    "abas zīmes ir vienā grupā (brīdinājuma zīmes: sarkans trijstūris, atšķiras tikai mazais simbols vidū)"
+   ]
+  },
+  {
+   "index": 7330,
+   "path": "Test/07330.png",
+   "true": 7,
+   "pred": 8,
+   "confidence": 0.999861478805542,
+   "true_prob": 0.00013845923240296543,
+   "facts": [
+    "attēls ir 39×40 px",
+    "abas zīmes ir vienā grupā (ātruma ierobežojumi: apaļa zīme ar sarkanu malu, atšķiras tikai cipari)"
+   ]
+  }
+ ],
+ "worst_f1": [
+  [
+   30,
+   0.9263157894736842
+  ],
+  [
+   29,
+   0.9523809523809523
+  ],
+  [
+   22,
+   0.9565217391304348
+  ]
+ ]
+}

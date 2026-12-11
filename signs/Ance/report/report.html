@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>GTSRB ceļa zīmju atpazīšana — atskaite</title>
+<style>
+body{font:16px/1.55 Segoe UI,Arial,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1rem;color:#20242a}
+img{display:block;max-width:100%;height:auto;margin:1rem auto}section{padding:1rem 0;border-top:1px solid #ddd}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ccc;padding:.4rem;text-align:left}
+a{color:#1769aa}.metric{font-size:1.15rem;font-weight:600}
+</style></head><body>
+<h1>Ceļa zīmju atpazīšana ar CNN (GTSRB)</h1>
+<p class="metric">Testa accuracy: 98.65% · macro F1: 0.9795
+(12630 attēli)</p>
+<p>Modelis ir konvolūciju tīkls, kas trenēts no nulles. Datu dalīšana validācijai notika pa zīmju
+fotografēšanas sērijām ar seed=42. Eksperimentu atlase balstījās tikai uz validācijas kopu;
+testa kopa izmantota tikai šim gala vērtējumam.</p>
+<p>Klašu attēlu paraugus un sadalījumu skat. 1. un 2. att.; apmācības līknes un variantu
+salīdzinājumu — 3. un 4. att.; testa minējumus, sajauktās klases, filtrus un pārliecinātākās
+kļūdas — 5.–8. att.</p>
+<h2>Satura rādītājs</h2><ol><li><a href="#fig1">1. att. Klašu piemēri</a></li><li><a href="#fig2">2. att. Klašu lielums</a></li><li><a href="#fig3">3. att. Treniņa līknes</a></li><li><a href="#fig4">4. att. Eksperimentu salīdzinājums</a></li><li><a href="#fig5">5. att. Testa minējumu režģis</a></li><li><a href="#fig6">6. att. Kļūdu matrica</a></li><li><a href="#fig7">7. att. Filtru redze</a></li><li><a href="#fig8">8. att. Pārliecinātākās kļūdas</a></li></ol>
+<h2>Eksperimentu rezultāti</h2><table><thead><tr><th>ID</th><th>Variants</th>
+<th>Izmaiņa</th><th>Validācijas accuracy</th></tr></thead><tbody><tr><td>E1</td><td>Bāzes CNN</td><td>3 Conv2D slāņi, pilns attēls 32×32</td><td>86.69%</td></tr><tr><td>E2</td><td>+ BatchNorm</td><td>normalizācija pēc katra konvolūcijas slāņa</td><td>95.63%</td></tr><tr><td>E3</td><td>+ Dropout</td><td>Dropout 0,35 pilnībā savienotajā slānī</td><td>96.81%</td></tr><tr><td>E4</td><td>+ Roi izgriešana</td><td>izmanto zīmes reģionu, nevis visu fonu</td><td>97.77%</td></tr></tbody></table>
+<p>Biežāk jauktās zīmju klases:</p><table><thead><tr><th>Īstā klase</th><th>Prognoze</th>
+<th>Skaits</th></tr></thead><tbody><tr><td>60 km/h</td><td>80 km/h</td><td>13</td></tr><tr><td>Apdzīšanas aizlieguma beigas</td><td>Apdzīt aizliegts</td><td>11</td></tr><tr><td>80 km/h beigas</td><td>80 km/h</td><td>9</td></tr><tr><td>Taisni vai pa labi</td><td>Apbraukt pa labi</td><td>8</td></tr><tr><td>120 km/h</td><td>80 km/h</td><td>7</td></tr></tbody></table>
+<p>Filtru novērojumi: filtrs 28: reaģē uz vertikālām malu pārejām, filtrs 26: reaģē uz horizontālām malu pārejām, filtrs 17: reaģē uz horizontālām malu pārejām, filtrs 16: reaģē uz krāsu vai slīpu malu rakstiem.</p>
+<p>Trīs pārliecinātākās kļūdas:</p><table><thead><tr><th>Īstā klase</th><th>Prognoze</th>
+<th>Pārliecība</th><th>Iespējamais skaidrojums</th></tr></thead><tbody><tr><td>50 km/h</td><td>30 km/h</td><td>100.0%</td><td>Attēls ir tumšs; attēls ir salīdzinoši izplūdis; līdzīgas apaļās ātruma ierobežojuma zīmes atšķiras ar cipariem.</td></tr><tr><td>Citas briesmas</td><td>Luksofors</td><td>100.0%</td><td>Zīmē ir mazs simbols vai detaļa, ko samazināšana līdz 32×32 var aizsegt.</td></tr><tr><td>100 km/h</td><td>120 km/h</td><td>99.9%</td><td>Attēls ir tumšs; attēls ir salīdzinoši izplūdis; līdzīgas apaļās ātruma ierobežojuma zīmes atšķiras ar cipariem.</td></tr></tbody></table>
+<section id="fig1"><h2>1. att. Klašu piemēri</h2><img src="class_examples.png" alt="Klašu piemēri"><p>Katrā klasē parādīti trīs dažādi treniņa attēli; vienas zīmes izskats mainās apgaismojuma un leņķa dēļ.</p></section><section id="fig2"><h2>2. att. Klašu lielums</h2><img src="class_sizes.png" alt="Klašu lielums"><p>Treniņa klašu skaits svārstās no 210 līdz 2250, tādēļ kopas nav līdzsvarotas.</p></section><section id="fig3"><h2>3. att. Treniņa līknes</h2><img src="training_curves.png" alt="Treniņa līknes"><p>Ar vertikālo svītru atzīmēta iespējamā pārmācīšanās sākuma epoha (10); atlasot svarus, izmantota validācija.</p></section><section id="fig4"><h2>4. att. Eksperimentu salīdzinājums</h2><img src="experiments.png" alt="Eksperimentu salīdzinājums"><p>Modeļa variantus salīdzina pēc validācijas accuracy; testa kopa modeļa izvēlē netiek izmantota.</p></section><section id="fig5"><h2>5. att. Testa minējumu režģis</h2><img src="test_predictions.png" alt="Testa minējumu režģis"><p>Redzami arī tumši, izplūduši un slīpi testa attēli; rāmis norāda, vai prognoze ir pareiza.</p></section><section id="fig6"><h2>6. att. Kļūdu matrica</h2><img src="confusion_matrix.png" alt="Kļūdu matrica"><p>Spilgtākās ārpus diagonāles esošās šūnas rāda biežāk sajauktās klases.</p></section><section id="fig7"><h2>7. att. Filtru redze</h2><img src="feature_maps.png" alt="Filtru redze"><p>Pirmā konvolūcijas slāņa aktivācijas izceļ attēla lokālās malas un kontrasta rakstus.</p></section><section id="fig8"><h2>8. att. Pārliecinātākās kļūdas</h2><img src="confident_errors.png" alt="Pārliecinātākās kļūdas"><p>Softmax pārliecība nav garantija, ka prognoze ir pareiza; apskatīti trīs pārliecinātākie testa kļūdu gadījumi.</p></section>
+<p>Attēli tiek ielādēti ar relatīviem ceļiem, tāpēc atskaite darbojas arī pēc mapes pārvietošanas.</p>
+</body></html>

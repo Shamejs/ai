@@ -1,0 +1,70 @@
+{
+ "games": 3000,
+ "best": "E5",
+ "validation": {
+  "E1": {
+   "karte_1": 23.85,
+   "karte_2": 13.75,
+   "karte_3": 4.6,
+   "mana_karte": 7.3
+  },
+  "E2": {
+   "karte_1": 22.35,
+   "karte_2": 5.85,
+   "karte_3": 2.8,
+   "mana_karte": 4.2
+  },
+  "E3": {
+   "karte_1": 40,
+   "karte_2": 27.05,
+   "karte_3": 5,
+   "mana_karte": 24
+  },
+  "E4": {
+   "karte_1": 36.5,
+   "karte_2": 38.35,
+   "karte_3": 21.05,
+   "mana_karte": 17.1
+  },
+  "E5": {
+   "karte_1": 41.75,
+   "karte_2": 31.85,
+   "karte_3": 22.65,
+   "mana_karte": 12.75
+  }
+ },
+ "validation_avg": {
+  "E1": 14.066666666666666,
+  "E2": 10.333333333333334,
+  "E3": 24.016666666666666,
+  "E4": 31.96666666666667,
+  "E5": 32.083333333333336
+ },
+ "tournament_seeds": {
+  "Nejaušais": {
+   "karte_1": 0,
+   "karte_2": 0.1,
+   "karte_3": 0,
+   "mana_karte": 0
+  },
+  "Bāze (E1)": {
+   "karte_1": 20.7,
+   "karte_2": 8.85,
+   "karte_3": 5.5,
+   "mana_karte": 7.05
+  },
+  "Labākais (E5)": {
+   "karte_1": 38.5,
+   "karte_2": 25.95,
+   "karte_3": 19.1,
+   "mana_karte": 9.8
+  }
+ },
+ "states": {
+  "E1": 255,
+  "E2": 256,
+  "E3": 750,
+  "E4": 683,
+  "E5": 731
+ }
+}
