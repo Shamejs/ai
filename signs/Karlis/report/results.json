@@ -1,0 +1,57 @@
+{
+  "accuracy": 0.9865399841646872,
+  "macro_f1": 0.9794818031483661,
+  "test_count": 12630,
+  "validation_accuracy": 0.9868454933166504,
+  "best_epoch": 18,
+  "confident_errors": [
+    {
+      "index": 2494,
+      "true": 2,
+      "predicted": 1,
+      "confidence": 0.9996315240859985,
+      "reason": "Attēls ir tumšs; attēls ir salīdzinoši izplūdis; līdzīgas apaļās ātruma ierobežojuma zīmes atšķiras ar cipariem."
+    },
+    {
+      "index": 2054,
+      "true": 18,
+      "predicted": 26,
+      "confidence": 0.9995661377906799,
+      "reason": "Zīmē ir mazs simbols vai detaļa, ko samazināšana līdz 32×32 var aizsegt."
+    },
+    {
+      "index": 7330,
+      "true": 7,
+      "predicted": 8,
+      "confidence": 0.9992589354515076,
+      "reason": "Attēls ir tumšs; attēls ir salīdzinoši izplūdis; līdzīgas apaļās ātruma ierobežojuma zīmes atšķiras ar cipariem."
+    }
+  ],
+  "top_confusions": [
+    [
+      13,
+      3,
+      5
+    ],
+    [
+      11,
+      41,
+      9
+    ],
+    [
+      9,
+      6,
+      5
+    ],
+    [
+      8,
+      36,
+      38
+    ],
+    [
+      7,
+      8,
+      5
+    ]
+  ]
+}
